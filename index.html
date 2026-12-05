@@ -121,6 +121,26 @@ details summary{cursor:pointer; font-weight:700}
 .toggle input{width:22px; height:22px}
 #namespaste{width:100%; margin-top:10px; border:1px solid var(--line); background:var(--panel); border-radius:8px; padding:8px; font:inherit; font-size:16px; resize:vertical; unicode-bidi:plaintext; text-align:start}
 .namesopt{border-top:1px solid var(--line); padding-top:6px}
+.addirr{border-top:1px solid var(--line); padding-top:4px}
+.addirr summary{font-weight:700; cursor:pointer; min-height:44px; display:flex; align-items:center}
+.addirr select{min-width:0; max-width:100%}
+.aif{display:flex; flex-direction:column; gap:2px; margin-top:6px; min-width:0}
+.aif select{width:100%}
+.aiq{align-items:flex-end}
+.aiq .aif:first-child{min-width:5.5em}
+#addirr{border:1px solid var(--line); border-radius:12px; padding:4px 10px 10px; margin-top:6px}
+.ailist{list-style:none; margin:6px 0 0; padding:0; display:grid; gap:4px}
+.ailist li{display:flex; gap:8px; align-items:center; justify-content:space-between; border:1px solid var(--line); border-radius:8px; padding:4px 8px; font-size:.92em}
+.ailist li span{min-width:0; overflow-wrap:anywhere}
+.ailist li.skip span.t{text-decoration:line-through; opacity:.6}
+.ailist button{min-width:40px; min-height:40px; padding:0 8px}
+.penc{color:var(--bad); font-weight:700}
+.penc .pd{display:block; font-size:.74em; line-height:1.1; color:var(--bad)}
+.penc .pcd{display:block; font-size:.62em; line-height:1.1; font-weight:600; color:var(--bad); letter-spacing:.02em}
+#penlist{margin-top:8px; font-size:.9em}
+#penlist ul{margin:4px 0 0; padding-inline-start:18px}
+#penlist li{margin:2px 0; overflow-wrap:anywhere}
+#penlist .pv{color:var(--bad); font-weight:700}
 .names input{width:100%}
 .gate{border:1.5px solid var(--accent); border-radius:12px; padding:12px; margin-top:10px; background:color-mix(in srgb, var(--accent) 6%, var(--panel))}
 .gate[hidden]{display:none!important}
@@ -320,6 +340,7 @@ Finalized by: Tarek SHARARA</p>
           <div class="card rescard">
             <div class="row" style="justify-content:space-between"><h2 id="resh"></h2><span class="small" id="ressub"></span></div>
             <div class="tw"><table id="results"></table></div>
+            <div id="penlist" hidden></div>
           </div>
           <div class="card boardcard">
             <div class="row" style="justify-content:space-between"><h2 id="boardh"></h2><span class="small" id="boardsub"></span></div>
@@ -359,6 +380,12 @@ Finalized by: Tarek SHARARA</p>
           <div class="row"><span class="small" id="vexpl" style="min-width:7.5em"></span><select class="grow" id="vexp" aria-label="Explanation voice"></select></div>
           <div class="row"><select class="grow" id="scen" aria-label="Scenario"></select><button class="btn" id="bstart"></button></div>
           <p class="small" id="scennote" style="margin:0"></p>
+          <details class="addirr" id="addirr" open><summary id="ai_h"></summary>
+            <label class="aif"><span class="small" id="ai_lt"></span><select id="ai_t" aria-label="Irregularity"></select></label>
+            <div class="row aiq"><label class="aif"><span class="small" id="ai_lp"></span><select id="ai_p" aria-label="Athlete"></select></label><label class="aif grow"><span class="small" id="ai_ls"></span><select id="ai_s" aria-label="When"></select></label><button class="btn primary" id="ai_add"></button></div>
+            <p class="small" id="ai_help" style="margin:6px 0 0"></p>
+            <ul class="ailist" id="ai_list"></ul>
+          </details>
           <p class="small kbd" id="kbdhint" style="margin:0"></p>
           <div class="namesopt">
             <label class="toggle"><input type="checkbox" id="usenames"><span id="usenamesl"></span></label>
@@ -426,7 +453,7 @@ ar:{eyebrow:"مسدس 25م سيدات · نهائي ISSF · 10 مجموعات ×
  sayAt:"عند الصفر قل:",sayNow:"قل الآن",wait:"انتظر",pause:"إيقاف مؤقت",resume:"استئناف",nextStage:"المرحلة التالية",close:"إغلاق",auto:"أكمل التالي تلقائياً",beep:"تنبيه صوتي",
  prev:"→ السابق",next:"التالي ←",play:"▶ تشغيل",stop:"■ إيقاف",speed:"السرعة",quizme:"اختبرني قبل كل خطوة",
  voiceOn:"🔊 تشغيل الشرح الصوتي",voiceOff:"🔇 إيقاف الشرح الصوتي",vmode:["الشرح والأوامر","الأوامر فقط"],vrate:["قراءة عادية","قراءة بطيئة","قراءة سريعة"],novoice:"الصوت الافتراضي للجهاز",vcmd:"صوت الأوامر (رجل)",vexp:"صوت الشرح (امرأة)",ainote:"ملاحظة: الصوت العربي مُترجم بالذكاء الاصطناعي، لذلك قد تُنطق بعض الكلمات العربية بشكل غير صحيح.",
- scen:["سيناريو نتائج جديد…","تعادل على المركز الثامن بعد المجموعة 4","تعادل ثلاثي على مركز إقصاء","تعادل على البرونزية بعد المجموعة 9","تعادل على الذهبية بعد المجموعة 10","مخالفة: وضع الاستعداد (كارت أخضر ثم أحمر)","مخالفة: طلقة قبل الضوء الأخضر","مخالفة: رمي جاف قبل أول طلقة مباراة","مخالفة: عطل مسموح به ثم عطل آخر","مخالفة: صفر غير متوقع","مخالفة: الاعتراض على قيمة طلقة","مخالفة: طلقة قبل بداية المجموعة (قبل ATTENTION)","مخالفة: التعمير والرمي قبل أمر LOAD","مخالفة: عطل في مجموعة الاختبار","مخالفة: الهدف لم يسجل طلقة اختبار","كل المخالفات في نهائي واحد"],fromStart:"من البداية",
+ scen:["سيناريو نتائج جديد…","تعادل على المركز الثامن بعد المجموعة 4","تعادل ثلاثي على مركز إقصاء","تعادل على البرونزية بعد المجموعة 9","تعادل على الذهبية بعد المجموعة 10","مخالفة: وضع الاستعداد (كارت أخضر ثم أحمر)","مخالفة: طلقة قبل الضوء الأخضر","مخالفة: رمي جاف قبل أول طلقة مباراة","مخالفة: عطل مسموح به ثم عطل آخر","مخالفة: صفر غير متوقع","مخالفة: الاعتراض على قيمة طلقة","مخالفة: طلقة قبل بداية المجموعة (قبل ATTENTION)","مخالفة: التعمير والرمي قبل أمر LOAD","مخالفة: عطل في مجموعة الاختبار","مخالفة: الهدف لم يسجل طلقة اختبار","كل المخالفات في نهائي واحد","مخالفات وعقوبات أثناء النهائي"],fromStart:"من البداية",
  usenames:"استخدام أسماء اللاعبات",nameshelp:"اكتب اسم العائلة لكل لاعبة حسب نقطة الرمي التي حصلت عليها بالقرعة (A–H). الدولة اختيارية. رئيس ضباط الميدان ينادي اسم العائلة عند التعادل، والاسم يظهر في الملعب ولوحة النتائج.",
  pasteph:"أو الصق القائمة هنا، اسم في كل سطر بترتيب A إلى H:\nMORENO ESP\nFARID EGY\n…",fill:"تعبئة من القائمة",clearn:"مسح الأسماء",famph:"اسم العائلة",nocph:"الدولة",
  board:"لوحة النتائج",boardsub:"إصابة / عدم إصابة · آخر مجموعة",res:"كارت النتائج الكامل",ressub:"إصابات كل مجموعة، يتحدث مع كل طلقة",
@@ -436,6 +463,8 @@ ar:{eyebrow:"مسدس 25م سيدات · نهائي ISSF · 10 مجموعات ×
  f:{group:"المجموعة",line:"خط الأهداف — 25م",fl:"خط الرمي",entry:"مدخل اللاعبات",cro:"رئيس ضباط الميدان · لجنة الحكام",fop:"منطقة اللعب · الفائزات",res:"احتياطي",equip:"معدات"},
  gateQ:"قبل أن تكمل: ما الذي يحدث بعد ذلك؟",right:"صحيح.",wrong:"ليس هذا. الصحيح:",go:"تابع",
  scenNote:{none:"نتائج عشوائية بدون تعادل يحتاج فض تعادل.",so:"في هذا السيناريو مجموعة فض تعادل بعد المجموعة",irr:"مخالفات في هذا النهائي: "},
+ aiH:"⚠ إضافة مخالفة أو عقوبة",aiAdd:"إضافة",aiHelp:"اختر المخالفة، ثم اللاعبة التي ترتكبها ومتى، واضغط إضافة. أضف ما تريد إلى أي سيناريو. احذف أي مخالفة بالزر ✕. المخالفة التي تقع بعد خروج اللاعبة من النهائي تظهر مشطوبة ولا تُطبّق.",aiWhen:["قبل النهائي","مجموعة الاختبار","المجموعة"],aiOut:"لا تُطبّق: اللاعبة خرجت قبلها",aiRm:"حذف",aiLt:"المخالفة",aiLp:"اللاعبة",aiLs:"متى",
+ penH:"العقوبات المطبّقة",serL:"المجموعة",befL:"قبل النهائي",
  caseTag:"اختبر قرارك",caseNo:"الحالة",cprev:"→ السابقة",cnext:"التالية ←",crestart:"ابدأ من جديد",clisten:"🔊 اسمع الحالة",cscore:"إجاباتك الصحيحة:",notq:"ليست الإجابة الصحيحة.",
  src:"المصدر: دليل نهائيات مسدس 25م سيدات (إنجليزي/عربي) إعداد الحكم الدولي طارق شرارة، وكتاب قواعد ISSF رقم A-678 V3 (إصدار 2025، الطبعة الثالثة 10/2026، سارية من 19 أكتوبر 2026، تصحيح الترجمة 15/11/2026)، القاعدة 6.17.5 وقواعد النهائيات العامة 6.17.1.14. النتائج في المحاكي افتراضية والتوقيتات إرشادية. إصابات مجموعات فض التعادل تُسجل منفصلة ولا تُضاف إلى المجموع. اللاعبة المستبعدة (DSQ) تُدرج في آخر القائمة ويستمر جدول الإقصاء مع الباقيات (افتراض في المحاكي)."},
 en:{eyebrow:"25m Pistol Women · ISSF Final · 10 series × 5 rapid-fire shots",h1:"25m Pistol Women Final Simulator",
@@ -448,7 +477,7 @@ en:{eyebrow:"25m Pistol Women · ISSF Final · 10 series × 5 rapid-fire shots",
  sayAt:"At zero, say:",sayNow:"Say now",wait:"Wait",pause:"Pause",resume:"Resume",nextStage:"Next stage",close:"Close",auto:"Continue automatically",beep:"Sound cue",
  prev:"← Back",next:"Next →",play:"▶ Play",stop:"■ Stop",speed:"Speed",quizme:"Quiz me before each step",
  voiceOn:"🔊 Play narration",voiceOff:"🔇 Stop narration",vmode:["Explanation and commands","Commands only"],vrate:["Normal speed","Slow","Fast"],novoice:"Device default voice",vcmd:"Commands voice (man)",vexp:"Explanation voice (woman)",ainote:"",
- scen:["New random results…","Tie for 8th place after series 4","Three-way tie for an elimination place","Tie for bronze after series 9","Tie for gold after series 10","Irregularity: READY position (green, then red card)","Irregularity: shot before the green light","Irregularity: dry firing before the first MATCH shot","Irregularity: allowable malfunction, then another","Irregularity: unexpected zero","Irregularity: claim of shot value","Irregularity: shot before the series starts (before ATTENTION)","Irregularity: loading and firing before LOAD","Irregularity: malfunction in the sighting series","Irregularity: target fails to register a sighting shot","All irregularities in one Final"],fromStart:"From the start",
+ scen:["New random results…","Tie for 8th place after series 4","Three-way tie for an elimination place","Tie for bronze after series 9","Tie for gold after series 10","Irregularity: READY position (green, then red card)","Irregularity: shot before the green light","Irregularity: dry firing before the first MATCH shot","Irregularity: allowable malfunction, then another","Irregularity: unexpected zero","Irregularity: claim of shot value","Irregularity: shot before the series starts (before ATTENTION)","Irregularity: loading and firing before LOAD","Irregularity: malfunction in the sighting series","Irregularity: target fails to register a sighting shot","All irregularities in one Final","Irregularities and penalties during the Final"],fromStart:"From the start",
  usenames:"Use athletes' names",nameshelp:"Enter each athlete's family name by the firing point she drew (A–H). Country code is optional. The CRO calls family names in a tie, and they show on the field and the scoreboard.",
  pasteph:"Or paste the list here, one name per line from A to H:\nMORENO ESP\nFARID EGY\n…",fill:"Fill from list",clearn:"Clear names",famph:"Family name",nocph:"NOC",
  board:"Scoreboard",boardsub:"Hit / miss · last series",res:"Full results card",ressub:"Hits per series, updated with every shot",
@@ -458,6 +487,8 @@ en:{eyebrow:"25m Pistol Women · ISSF Final · 10 series × 5 rapid-fire shots",
  f:{group:"Group",line:"Target line — 25 m",fl:"Firing line",entry:"Athletes' entrance",cro:"CRO · Jury",fop:"FOP · medallists",res:"Reserve",equip:"Equipment"},
  gateQ:"Before you continue: what happens next?",right:"Correct.",wrong:"Not this one. Correct answer:",go:"Continue",
  scenNote:{none:"Random results with no tie that needs a tie-breaking series.",so:"This scenario has a tie-breaking series after series",irr:"Irregularities in this Final: "},
+ aiH:"⚠ Add an irregularity or penalty",aiAdd:"Add",aiHelp:"Choose the irregularity, then the athlete who commits it and when, and press Add. Add as many as you want to any scenario. Remove one with ✕. One that falls after the athlete is already out is crossed out and not applied.",aiWhen:["Before the Final","Sighting series","Series"],aiOut:"not applied: athlete already out",aiRm:"Remove",aiLt:"Irregularity",aiLp:"Athlete",aiLs:"When",
+ penH:"Penalties applied",serL:"Series",befL:"Before the Final",
  caseTag:"Test your call",caseNo:"Case",cprev:"← Previous",cnext:"Next →",crestart:"Start again",clisten:"🔊 Read the case",cscore:"Correct answers:",notq:"Not quite.",
  src:"Source: 25m Pistol Women Finals Manual (English/Arabic) by International Judge Tarek Sharara, and ISSF Rule book A-678 V3 (Edition 2025, third print 10/2026, effective 19 October 2026; Arabic translation corrected 15.11.2026), Rule 6.17.5 with the general Finals rules 6.17.1.14. Results in the simulator are hypothetical and timings are indicative. Tie-breaking hits are recorded separately and are not added to the total. A disqualified athlete is listed as DSQ and the elimination schedule continues with the remaining finalists (a simulator assumption)."}
 };
@@ -474,7 +505,7 @@ function makePlan(){
     p.comp[x]=[0,1,2,3,4].map(()=>rnd(prob)); });
   return p;
 }
-const IRR={5:[{t:"ready",p:"C",s:2},{t:"ready",p:"C",s:6}],6:[{t:"early",p:"E",s:3,shot:0}],7:[{t:"dry",p:"B"}],8:[{t:"malf",p:"D",s:2,shot:2},{t:"malf",p:"D",s:5,shot:3}],9:[{t:"zero",p:"C",s:3,shot:1},{t:"zeroR",p:"B",s:6,shot:3}],10:[{t:"claim",p:"H",s:2,shot:2}],11:[{t:"pre",p:"F",s:3}],12:[{t:"load",p:"G"}],13:[{t:"smalf",p:"A",shot:2}],14:[{t:"snoreg",p:"F",shot:1}],15:[{t:"dry",p:"B"},{t:"pre",p:"F",s:4},{t:"claim",p:"H",s:2,shot:2},{t:"ready",p:"C",s:2},{t:"early",p:"E",s:3,shot:1},{t:"zero",p:"A",s:4,shot:0},{t:"malf",p:"D",s:5,shot:2}]};
+const IRR={5:[{t:"ready",p:"C",s:2},{t:"ready",p:"C",s:6}],6:[{t:"early",p:"E",s:3,shot:0}],7:[{t:"dry",p:"B"}],8:[{t:"malf",p:"D",s:2,shot:2},{t:"malf",p:"D",s:5,shot:3}],9:[{t:"zero",p:"C",s:3,shot:1},{t:"zeroR",p:"B",s:6,shot:3}],10:[{t:"claim",p:"H",s:2,shot:2}],11:[{t:"pre",p:"F",s:3}],12:[{t:"load",p:"G"}],13:[{t:"smalf",p:"A",shot:2}],14:[{t:"snoreg",p:"F",shot:1}],15:[{t:"dry",p:"B"},{t:"pre",p:"F",s:4},{t:"claim",p:"H",s:2,shot:2},{t:"ready",p:"C",s:2},{t:"early",p:"E",s:3,shot:1},{t:"zero",p:"A",s:4,shot:0},{t:"malf",p:"D",s:5,shot:2}],16:[{t:"late",p:"B"},{t:"extra",p:"D",s:1},{t:"lateshot",p:"E",s:2,shot:4},{t:"coach",p:"G",s:2},{t:"nam",p:"F",s:3,shot:2},{t:"protest",p:"H",s:3},{t:"false",p:"C",s:4},{t:"safety",p:"A",s:5}]};
 function planFor(kind){
   for(let i=0;i<8000;i++){
     const p=makePlan(); if(IRR[kind]) p.irr=IRR[kind];
@@ -490,11 +521,13 @@ function planFor(kind){
 }
 /* ================= simulation → steps ================= */
 function simulate(plan,names,quick){
-  const A={}; POS.forEach(p=>A[p]={p,status:"active",ser:{},so:[],soIdx:0,place:null,medal:null,last:null,elimOrder:null,pen:{},green:0,malf:0,tslot:p});
-  const steps=[], events=[], irrNotes=[]; let elimCount=0, bad=false; const IRRS=plan.irr||[];
+  const A={}; POS.forEach(p=>A[p]={p,status:"active",ser:{},so:[],soIdx:0,place:null,medal:null,last:null,elimOrder:null,pen:{},pl:[],green:0,malf:0,tslot:p});
+  const steps=[], events=[], irrNotes=[]; let elimCount=0, bad=false; const IRRS=plan.irr||[], skipped=[];
   const nm=p=>names[POS.indexOf(p)];
   const act=()=>POS.filter(p=>A[p].status==="active");
-  const total=p=>Object.values(A[p].ser).reduce((x,h)=>x+cnt(h),0)+Object.values(A[p].pen).reduce((x,v)=>x+v,0);
+  /* net series score: hits + deductions, never below zero (6.17.1.5) */
+  const netSer=(p,k)=>Math.max(0,cnt(A[p].ser[k])+(A[p].pen[k]||0));
+  const total=p=>Object.keys(A[p].ser).reduce((x,k)=>x+netSer(p,k),0);
   const pm=f=>Object.fromEntries(POS.map(p=>[p,f(p)]));
   let prevOut=new Set();
   function push(o){
@@ -502,7 +535,7 @@ function simulate(plan,names,quick){
     const outNow=POS.filter(p=>A[p].status!=="active"&&!A[p].medal||A[p].medal==="s"||A[p].medal==="b"); o.newOut=outNow.filter(p=>!prevOut.has(p)); prevOut=new Set(outNow);
     const board={},res={};
     POS.forEach(p=>{const a=A[p]; board[p]={status:a.status,place:a.place,medal:a.medal,last:a.last?a.last.slice():null,total:total(p),elimOrder:a.elimOrder,green:a.green,tslot:a.tslot};
-      res[p]={ser:Object.fromEntries(Object.entries(a.ser).map(([k,h])=>[k,cnt(h)+(a.pen[k]||0)])),pen:Object.assign({},a.pen),so:a.so.map(cnt),total:total(p),place:a.place,status:a.status};});
+      res[p]={ser:Object.fromEntries(Object.keys(a.ser).map(k=>[k,netSer(p,k)])),pen:Object.assign({},a.pen),pl:a.pl.slice(),so:a.so.map(cnt),total:total(p),place:a.place,status:a.status};});
     o.board=board; o.res=res; steps.push(o);
   }
   const family=sh=>sh.map(p=>nm(p).replace(/^ATHLETE /,"ATHLETE ")).join(" … ");
@@ -523,12 +556,27 @@ function simulate(plan,names,quick){
       o.push({lbl:{ar:`أخضر · الطلقة ${k}`,en:`Green · shot ${k}`},secs:3,say:null,light:"green",hint:{ar:"الضوء الأخضر 3 ثوانٍ للطلقة.",en:"Green lights: 3 seconds for the shot."}}); }
     o[o.length-1].say=lastSay; o[o.length-1].hint={ar:"الطلقة الخامسة، وبعدها مباشرةً يُصدر رئيس ضباط الميدان الأمر STOP.",en:"Shot 5; right after it the CRO commands STOP."};
     return o;};
+  /* series completion (allowable malfunction 6.17.5 k, unexpected zero 6.17.1.8 b): the CRO calls ONLY that athlete, READY, 15 s to be ready, ATTENTION, the remaining shots, STOP */
+  const compSay=p=>"The next Command is for "+msOn(p)+" ONLY: FOR THE SERIES COMPLETION … READY";
+  const compStages=(p,k,cntShots,pre)=>{ const o=pre?[pre]:[];
+    o.push({lbl:{ar:"أمر رئيس ضباط الميدان للاستكمال",en:"CRO completion command"},secs:0.5,say:compSay(p),hint:{ar:"أمر واحد متصل للاعبة المعنية فقط، والأخريات في انتظار.",en:"One continuous command for that athlete only; the others stand by."}});
+    o.push({lbl:{ar:"15 ثانية للاستعداد",en:"15 seconds to be ready"},secs:15,say:"ATTENTION",hint:{ar:"لدى اللاعبة 15 ثانية لتكون جاهزة للاستكمال، ثم ATTENTION والضوء الأحمر.",en:"The athlete has 15 seconds to be ready for the completion, then ATTENTION and red lights."}});
+    for(let j=k;j<k+cntShots;j++){ o.push({lbl:{ar:`أحمر · الطلقة ${j+1}`,en:`Red · shot ${j+1}`},secs:7,say:null,light:"red",hint:{ar:"الضوء الأحمر 7 ثوانٍ، ووضع الاستعداد.",en:"Red lights for 7 seconds, READY position."}}); o.push({lbl:{ar:`أخضر · الطلقة ${j+1}`,en:`Green · shot ${j+1}`},secs:3,say:null,light:"green",hint:{ar:"3 ثوانٍ للطلقة.",en:"3 seconds for the shot."}}); }
+    o[o.length-1].say="STOP"; o[o.length-1].hint={ar:"آخر طلقة في الاستكمال، وبعدها مباشرةً STOP.",en:"Last completion shot; right after it STOP."};
+    return o; };
   /* READY is given inside the firing step, after the explanation, so nothing comes between READY and ATTENTION (20 s) */
   const readyStage=txt=>({lbl:{ar:"أمر READY",en:"READY command"},secs:0.5,say:txt,hint:{ar:"بعد هذا الأمر يُسمح للاعبات بإدخال الخزن والاستعداد للرمي. بعد 20 ثانية: ATTENTION.",en:"After this command athletes may insert magazines and prepare to fire. After 20 seconds: ATTENTION."}});
   const attention={lbl:{ar:"الاستعداد",en:"Getting ready"},secs:20,say:"ATTENTION",hint:{ar:"بعد READY تُدخل اللاعبات الخزن ويستعددن للرمي. بعد 20 ثانية: ATTENTION ويُضاء الضوء الأحمر.",en:"After READY athletes insert magazines and prepare to fire. After 20 seconds: ATTENTION, red lights on."}};
   const BEFORE={ar:"قبل النهائي",en:"Before the Final"};
-  const irrStep=(ph,p,color,title,desc,ref)=>push({ph,tag:{ar:"مخالفة",en:"Irregularity"},title,desc,ref,pos:pm(()=>"fp"),flag:{p,color},
-    stages:[{lbl:{ar:"قرار لجنة الحكام",en:"Jury decision"},secs:8,say:null,hint:{ar:"تُسجّل لجنة الحكام المخالفة وتُطبّق العقوبة.",en:"The Jury records the irregularity and applies the penalty."}}],cmds:[]});
+  /* say = optional CRO announcement of the penalty (the 2026 sheet has no wording for it; no score is given) */
+  const irrStep=(ph,p,color,title,desc,ref,say)=>{ const stg=[{lbl:{ar:"قرار لجنة الحكام",en:"Jury decision"},secs:8,say:null,hint:{ar:"تُسجّل لجنة الحكام المخالفة وتُطبّق العقوبة.",en:"The Jury records the irregularity and applies the penalty."}}];
+    if(say) stg.push({lbl:{ar:"إعلان رئيس ضباط الميدان",en:"CRO announcement"},secs:1,say,hint:{ar:"يعلن رئيس ضباط الميدان العقوبة للاعبة المعنية فقط، دون ذكر أي نتيجة.",en:"The CRO announces the penalty for that athlete only, without any score."}});
+    push({ph,tag:{ar:"مخالفة",en:"Irregularity"},title,desc,ref,pos:pm(()=>"fp"),flag:{p,color},stages:stg,cmds:cmdsFrom(stg)}); };
+  const croPen=(p,txt)=>(hasName(p)?"Ms. "+nm(p)+" on "+p:"Firing point "+p)+" – "+txt;
+  /* every deduction or DSQ is listed with its code, for the results card */
+  const penalize=(p,n,v,code,lbl,ref)=>{ const a=A[p]; if(v) a.pen[n]=(a.pen[n]||0)+v; a.pl.push({s:n,v,code,lbl,ref}); };
+  /* an irregularity for an athlete who is already out: user-added ones are skipped (crossed out), built-in ones reject the plan */
+  const skip=x=>{ if(A[x.p]&&A[x.p].status==="active") return false; if(x.user){ if(!skipped.includes(x.id)) skipped.push(x.id); } else bad=true; return true; };
 
   /* ---- before the Final ---- */
   push({ph:0,tag:BEFORE,title:{ar:"الحضور: 30 دقيقة قبل البداية",en:"Reporting: 30 min before the Start Time"},
@@ -537,6 +585,11 @@ function simulate(plan,names,quick){
   push({ph:0,tag:BEFORE,title:{ar:"المعدات على نقاط الرمي: 20 دقيقة قبل البداية",en:"Equipment on the firing points: 20 min before"},
     desc:{ar:"يُسمح للاعبات أو مدربيهن بوضع المعدات، بما فيها الذخيرة الكافية لاستكمال النهائي، على نقاط الرمي قبل البداية بعشرين دقيقة على الأقل. يجوز أن تشمل المعدات مسدساً احتياطياً بدلاً من المسدس الذي به عطل، على أن يكون علم الأمان مُدخلاً فيه.",en:"Athletes or coaches place their equipment, including enough ammunition to complete the Final, on the firing points at least 20 minutes before the Start Time. Equipment may include a reserve pistol to replace a malfunctioning one (safety flag inserted)."},
     ref:"6.17.5 d",pos:pm(()=>"entry"),equip:true,stages:[{lbl:{ar:"المعدات",en:"Equipment"},secs:10,say:null,hint:{ar:"20:00 قبل البداية.",en:"20:00 before the start."}}],cmds:[]});
+  IRRS.filter(x=>x.t==="late").forEach(x=>{ if(skip(x)) return; const p=x.p; penalize(p,1,-2,"LR",{ar:"تأخر في الحضور",en:"late reporting"},"6.17.1.3");
+    irrNotes.push({ar:`تأخر في الحضور (${p})`,en:`late reporting (${p})`});
+    irrStep(0,p,"#E5A23A",{ar:`مخالفة: تأخر في الحضور (${p})`,en:`Irregularity: late reporting (${p})`},
+      {ar:`لم تُتم {${p}} الحضور إلى منطقة الإعداد قبل وقت البداية بثلاثين دقيقة، لكنها حضرت خلال 10 دقائق من وقت تمام الحضور، فيُسمح لها بالبدء. في مسابقات 25م تُخصم إصابتان (2) من أول إصابتين للاعبة، أي من نتيجة المجموعة الأولى. لو تأخرت أكثر من 10 دقائق فلا تبدأ، وتُسجل DNS وتكون أول من يخرج من النهائي.`,
+       en:`{${p}} does not report to the Preparation Area 30 minutes before the Start Time, but arrives within 10 minutes of the Reporting Time, so she may start. In 25m events 2 hits are deducted from the athlete's first two hits, that is from series 1. More than 10 minutes late, she may not start: she is shown as DNS and is the first athlete out of the Final.`},"6.17.1.3 · 6.17.1.4 · 6.17.5 c"); });
   {const stg=[{lbl:{ar:"النداء إلى الخط",en:"Call to the line"},secs:5,say:"ATHLETES TO THE LINE",hint:{ar:"9:00 قبل البداية.",en:"9:00 before the start."}}];
    push({ph:0,tag:BEFORE,title:{ar:"النداء إلى الخط وتقديم اللاعبات",en:"Call to the line and introductions"},
     desc:{ar:"قبل البداية بـ 9 دقائق ينادي رئيس ضباط الميدان ATHLETES TO THE LINE. تدخل اللاعبات واحدةً تلو الأخرى ويتم تقديمهن أثناء توجههن إلى نقاط الرمي A–H المخصصة لهن بالقرعة، وتقف كل لاعبة مواجهة للجمهور.",en:"9 minutes before the start the CRO calls ATHLETES TO THE LINE. Athletes enter one at a time and are introduced as they walk to the firing points A–H they drew, and stand facing the audience."},
@@ -547,9 +600,9 @@ function simulate(plan,names,quick){
    push({ph:0,tag:BEFORE,title:{ar:"TAKE YOUR POSITIONS وفترة الإعداد (دقيقتان)",en:"Take positions and the 2-minute preparation"},
     desc:{ar:"يقدّم المعلّق رئيس ضباط الميدان وعضو لجنة الحكام المسؤول. بعد الانتهاء من التقديم: TAKE YOUR POSITIONS، وبعد 10 ثوانٍ PREPARATION BEGINS NOW، وبعد دقيقتين END OF PREPARATION. الرمي الجاف في غير وقت الإعداد يُعاقب بخصم إصابة.",en:"The Announcer introduces the CRO and the Jury Member in Charge. After the introductions: TAKE YOUR POSITIONS; 10 seconds later PREPARATION BEGINS NOW; two minutes later END OF PREPARATION. Dry firing at any other time costs one hit."},
     ref:"6.17.5 e · 6.17.1.14 e",pos:pm(()=>"fp"),equip:true,stages:stg,cmds:cmdsFrom(stg)});}
-  IRRS.filter(x=>x.t==="load").forEach(x=>{ const p=x.p; A[p].status="dsq"; irrNotes.push({ar:`تعمير ورمي قبل LOAD (${p})`,en:`loading and firing before LOAD (${p})`});
+  IRRS.filter(x=>x.t==="load").forEach(x=>{ if(skip(x)) return; const p=x.p; A[p].status="dsq"; penalize(p,0,0,"DSQ",{ar:"تعمير ورمي قبل LOAD",en:"loading and firing before LOAD"},"6.17.1.14 h"); irrNotes.push({ar:`تعمير ورمي قبل LOAD (${p})`,en:`loading and firing before LOAD (${p})`});
     irrStep(0,p,"#D93B36",{ar:`مخالفة: تعمير ورمي قبل أمر LOAD (${p})`,en:`Irregularity: loading and firing before LOAD (${p})`},
-      {ar:`بعد END OF PREPARATION وقبل أن يُصدر رئيس ضباط الميدان أمر LOAD، عمّرت {${p}} مسدسها وأطلقت طلقة. التعمير والرمي قبل أمر LOAD لمجموعة الاختبار يعني الاستبعاد. تُدرج اللاعبة DSQ ويستمر النهائي مع باقي اللاعبات.`,en:`After END OF PREPARATION and before the CRO commands LOAD, {${p}} loads and fires a shot. Loading and firing before the sighting LOAD command means disqualification. She is listed as DSQ and the Final continues with the remaining finalists.`},"6.17.1.14 h"); });
+      {ar:`بعد END OF PREPARATION وقبل أن يُصدر رئيس ضباط الميدان أمر LOAD، عمّرت {${p}} مسدسها وأطلقت طلقة. التعمير والرمي قبل أمر LOAD لمجموعة الاختبار يعني الاستبعاد. تُدرج اللاعبة DSQ ويستمر النهائي مع باقي اللاعبات.`,en:`After END OF PREPARATION and before the CRO commands LOAD, {${p}} loads and fires a shot. Loading and firing before the sighting LOAD command means disqualification. She is listed as DSQ and the Final continues with the remaining finalists.`},"6.17.1.14 h",croPen(p,"DISQUALIFIED.")); });
   {const stg=[{lbl:{ar:"التعمير",en:"Loading"},secs:15,say:"LOAD",hint:{ar:"15 ثانية بعد END OF PREPARATION (جدول 2026).",en:"15 seconds after END OF PREPARATION (2026 sheet)."}},
      {lbl:{ar:"دقيقة للتعمير",en:"One minute to load"},secs:60,say:null,hint:{ar:"دقيقة لتعمير خزنتين، ثم يُسمح بإدخال الخزن والاستعداد للرمي.",en:"One minute to load two magazines, then athletes may insert magazines and prepare to fire."}}];
    push({ph:0,tag:BEFORE,title:{ar:"LOAD: دقيقة لتعمير خزنتين",en:"LOAD: one minute to load two magazines"},
@@ -566,10 +619,10 @@ function simulate(plan,names,quick){
     desc:{ar:"خمس طلقات بنظام الرمي السريع القياسي (القاعدة 8.7.6.4): بعد 20 ثانية من READY يأتي ATTENTION والضوء الأحمر، وبعد 7 ثوانٍ يضيء الضوء الأخضر 3 ثوانٍ لكل طلقة. لا يُعلن عن أي نتائج، ولا يجوز الادعاء بعطل أو استكمال المجموعة.",en:"Five shots in the standard Rapid-Fire sequence (Rule 8.7.6.4): 20 seconds after READY comes ATTENTION with red lights; after 7 seconds the green lights come on for 3 seconds per shot. No scores are announced, and no malfunction may be claimed or completed."},
     ref:"6.17.5 e, k",pos:pm(()=>"fp"),fire:{shooters:SHOOT0.slice(),hits:Object.fromEntries(SHOOT0.map(p=>[p,sightGet(p)])),kind:"sight"},stages:stg,cmds:cmdsFrom(stg)});}
   POS.forEach(p=>A[p].last=null);
-  IRRS.filter(x=>x.t==="smalf").forEach(x=>{ const p=x.p; irrNotes.push({ar:`عطل في الاختبار (${p})`,en:`malfunction in sighting (${p})`});
+  IRRS.filter(x=>x.t==="smalf").forEach(x=>{ if(skip(x)) return; const p=x.p; irrNotes.push({ar:`عطل في الاختبار (${p})`,en:`malfunction in sighting (${p})`});
     irrStep(0,p,"#E5A23A",{ar:`عطل في مجموعة الاختبار: لا ادعاء ولا استكمال (${p})`,en:`Malfunction in sighting: no claim, no completion (${p})`},
       {ar:`توقف مسدس {${p}} بعد الطلقة ${x.shot} في مجموعة الاختبار. الأعطال أثناء مجموعة الاختبار لا يجوز الادعاء بها ولا يُستكمل رميها، فلا طلقات إضافية ويستمر النهائي. يجوز لها استخدام المسدس الاحتياطي الموضوع مع معداتها (وعلم الأمان مُدخل فيه) بدلاً من المسدس الذي به عطل.`,en:`{${p}}'s pistol stops after shot ${x.shot} in the sighting series. Malfunctions during sighting may not be claimed or completed, so there are no extra shots and the Final continues. She may use the reserve pistol placed with her equipment (safety flag inserted) to replace the malfunctioning one.`},"6.17.5 k · 6.17.5 d"); });
-  IRRS.filter(x=>x.t==="snoreg").forEach(x=>{ const p=x.p, R=POS.indexOf(p)<4?"R1":"R2"; irrNotes.push({ar:`طلقة اختبار لم تُسجل (${p})`,en:`sighting shot not registered (${p})`});
+  IRRS.filter(x=>x.t==="snoreg").forEach(x=>{ if(skip(x)) return; const p=x.p, R=POS.indexOf(p)<4?"R1":"R2"; irrNotes.push({ar:`طلقة اختبار لم تُسجل (${p})`,en:`sighting shot not registered (${p})`});
     irrStep(0,p,"#3E8FD8",{ar:`شكوى: الهدف لم يسجل طلقة اختبار (${p})`,en:`Complaint: sighting shot not registered (${p})`},
       {ar:`تشتكي {${p}} أن هدفها لم يسجل الطلقة ${x.shot+1} في مجموعة الاختبار. تُوجَّه لإطلاق طلقة أخرى على نفس الهدف؛ إذا سُجلت يستمر النهائي.`,en:`{${p}} complains that her target failed to register shot ${x.shot+1} of the sighting series. She is directed to fire another shot at that target; if it registers, the Final continues.`},"6.17.1.8 a");
     const stA=[{lbl:{ar:"الاستعداد",en:"Getting ready"},secs:10,say:null,hint:{ar:"اللاعبات الأخريات في انتظار.",en:"The other finalists stand by."}},{lbl:{ar:"أحمر",en:"Red"},secs:7,say:null,light:"red",hint:{ar:"وضع الاستعداد.",en:"READY position."}},{lbl:{ar:"أخضر",en:"Green"},secs:3,say:null,light:"green",hint:{ar:"3 ثوانٍ للطلقة.",en:"3 seconds for the shot."}}];
@@ -591,9 +644,9 @@ function simulate(plan,names,quick){
       desc:{ar:`تعيد جميع اللاعبات مجموعة الاختبار، و{${p}} على الهدف الاحتياطي ${R}. لا يُعلن عن أي نتائج.`,en:`All athletes fire the sighting series again, {${p}} on reserve target ${R}. No scores are announced.`},
       ref:"6.17.1.8 a · 6.17.5 e",pos:pm(()=>"fp"),fire:{shooters:SHOOT0.slice(),hits:SH2,kind:"sight"},stages:stC,cmds:cmdsFrom(stC)});
   });
-  IRRS.filter(x=>x.t==="dry").forEach(x=>{ const p=x.p; A[p].pen[1]=(A[p].pen[1]||0)-1; irrNotes.push({ar:`رمي جاف (${p})`,en:`dry firing (${p})`});
+  IRRS.filter(x=>x.t==="dry").forEach(x=>{ if(skip(x)) return; const p=x.p; penalize(p,1,-1,"DF",{ar:"رمي جاف",en:"dry firing"},"6.17.1.14 e"); irrNotes.push({ar:`رمي جاف (${p})`,en:`dry firing (${p})`});
     irrStep(0,p,"#E5A23A",{ar:`مخالفة: رمي جاف في غير وقت الإعداد (${p})`,en:`Irregularity: dry firing outside preparation (${p})`},
-      {ar:`أثناء مجموعة الاختبار قامت {${p}} برمي جاف. الرمي الجاف مسموح فقط في فترة الإعداد، وعقوبته خصم إصابة واحدة. لأن المخالفة وقعت قبل أول طلقة مباراة، يُطبّق الخصم على نتيجة المجموعة الأولى.`,en:`During the sighting series {${p}} dry fires. Dry firing is allowed only in the preparation period; the penalty is a 1-hit deduction. Because it happened before the first MATCH shot, the deduction is applied to series 1.`},"6.17.1.14 e · 6.17.5 c"); });
+      {ar:`أثناء مجموعة الاختبار قامت {${p}} برمي جاف. الرمي الجاف مسموح فقط في فترة الإعداد، وعقوبته خصم إصابة واحدة. لأن المخالفة وقعت قبل أول طلقة مباراة، يُطبّق الخصم على نتيجة المجموعة الأولى.`,en:`During the sighting series {${p}} dry fires. Dry firing is allowed only in the preparation period; the penalty is a 1-hit deduction. Because it happened before the first MATCH shot, the deduction is applied to series 1.`},"6.17.1.14 e · 6.17.5 c",croPen(p,"DRY FIRING. ONE HIT PENALTY.")); });
   {const stg=[{lbl:{ar:"ضبط المباراة",en:"Set to MATCH"},secs:5,say:null,hint:{ar:"تُمسح الأهداف ولوحة النتائج وتُضبط على MATCH.",en:"Targets and scoreboard are cleared and set to MATCH."}},
      {lbl:{ar:"شرح موجز للنهائي (المعلّق)",en:"Brief explanation of the Final (Announcer)"},secs:25,say:null,hint:{ar:"المعلّق يشرح النهائي باختصار للجمهور. 30 ثانية بعد STOP يأتي READY، أي قبل وقت البداية بـ 20 ثانية.",en:"The Announcer briefly explains the Final to the spectators. READY comes 30 seconds after STOP, 20 seconds before the Start Time."}}];
    push({ph:1,tag:{ar:"المباراة",en:"Match"},title:{ar:"مسح الأهداف ولوحة النتائج وضبطها على MATCH",en:"Targets and scoreboard cleared and set to MATCH"},
@@ -610,15 +663,16 @@ function simulate(plan,names,quick){
   const nextStages=n=>[{lbl:{ar:"تعليق المعلّق",en:"Announcer"},secs:20,say:null,hint:n===3?{ar:"بعد STOP يعلّق المعلّق 15–20 ثانية على الترتيب، ويشرح أن الإقصاء يبدأ بعد المجموعة التالية وتُقصى صاحبة أقل ترتيب. لا تُعلن النتائج الفردية.",en:"After STOP the Announcer gives 15–20 seconds of comments on the ranking and explains that after the next series the elimination begins and the lowest ranking Finalist is eliminated. Individual scores are not announced."}:{ar:"بعد STOP يعلّق المعلّق 15–20 ثانية على ترتيب اللاعبات والنتائج اللافتة. لا تُعلن النتائج الفردية.",en:"After STOP the Announcer gives 15–20 seconds of comments on the ranking and notable scores. Individual scores are not announced."}},
     ...(n<10?[{lbl:{ar:"انتظار",en:"Standby"},secs:15,say:null,hint:{ar:"15 ثانية بعد انتهاء تعليق المعلّق، ويملؤها المعلّق بصوت منخفض.",en:"15 seconds after the Announcer finishes; the Announcer fills them in a low voice."}}]:[])];
   function series(n){
-    const inc=IRRS.filter(x=>x.s===n);
-    inc.forEach(x=>{ if(!act().includes(x.p)) bad=true; });
+    const inc=IRRS.filter(x=>x.s===n&&!skip(x));
     act().forEach(p=>{ const h=plan.hits[p][n].slice();
       inc.filter(x=>x.p===p&&x.t==="early").forEach(x=>h[x.shot]=false);
       inc.filter(x=>x.p===p&&x.t==="malf").forEach(x=>{ for(let k=x.shot;k<5;k++) h[k]=null; });
       inc.filter(x=>x.p===p&&(x.t==="zero"||x.t==="zeroR")).forEach(x=>h[x.shot]=null);
       inc.filter(x=>x.p===p&&x.t==="claim").forEach(x=>h[x.shot]=false);
+      inc.filter(x=>x.p===p&&x.t==="lateshot").forEach(x=>h[x.shot]=false);
+      inc.filter(x=>x.p===p&&x.t==="nam").forEach(x=>{ for(let k=x.shot;k<5;k++) h[k]=null; });
       A[p].ser[n]=h; A[p].last=h; });
-    inc.filter(x=>x.t==="pre").forEach(x=>{ const p=x.p; if(A[p].status!=="active"){bad=true;return;} A[p].pen[n]=(A[p].pen[n]||0)-1; irrNotes.push({ar:`طلقة قبل ATTENTION (${p}، المجموعة ${n})`,en:`shot before ATTENTION (${p}, series ${n})`});
+    inc.filter(x=>x.t==="pre").forEach(x=>{ const p=x.p; if(skip(x)) return; penalize(p,n,-1,"PRE",{ar:"طلقة قبل بداية المجموعة",en:"shot before the series started"},"6.17.1.14 j"); irrNotes.push({ar:`طلقة قبل ATTENTION (${p}، المجموعة ${n})`,en:`shot before ATTENTION (${p}, series ${n})`});
       irrStep(n<=4?1:2,p,"#E5A23A",{ar:`مخالفة: طلقة قبل بداية المجموعة (${p})`,en:`Irregularity: shot before the series starts (${p})`},
         {ar:`بعد أمر READY للمجموعة ${n} وقبل أمر ATTENTION أطلقت {${p}} طلقة. المجموعة لم تبدأ بعد، فلا تُحتسب طلقة مباراة. تتصرف اللاعبة وفق القاعدة 8.8.2.3 وترمي المجموعة ${n} مع الأخريات، ويُخصم إصابة واحدة من نتيجة تلك المجموعة.`,en:`After READY for series ${n} and before ATTENTION, {${p}} fires a shot. The series has not started, so it is not counted as a competition shot. She acts per Rule 8.8.2.3 and fires series ${n} with the others, and 1 hit is deducted from that series.`},"6.17.1.14 j · 8.8.2.3"); });
     const sh=act(); const stg=[readyStage(n===1?"FIRST SERIES … READY":"NEXT SERIES … READY"),attention,...shotStages("STOP")];
@@ -631,23 +685,22 @@ function simulate(plan,names,quick){
   }
   function compPush(n,p,k,cntShots,title,desc,ref,firstLbl){
     const a=A[p], h=a.ser[n];
-    const stg=[{lbl:firstLbl||{ar:"الاستعداد للاستكمال",en:"Ready for completion"},secs:15,say:null,hint:{ar:"اللاعبات الأخريات في انتظار.",en:"The other finalists stand by."}}];
-    for(let j=k;j<k+cntShots;j++){ stg.push({lbl:{ar:`أحمر · الطلقة ${j+1}`,en:`Red · shot ${j+1}`},secs:7,say:null,light:"red",hint:{ar:"وضع الاستعداد.",en:"READY position."}}); stg.push({lbl:{ar:`أخضر · الطلقة ${j+1}`,en:`Green · shot ${j+1}`},secs:3,say:null,light:"green",hint:{ar:"3 ثوانٍ للطلقة.",en:"3 seconds for the shot."}}); }
-    push({ph:n<=4?1:2,tag:{ar:"استكمال المجموعة",en:"Series completion"},title,desc,ref,pos:pm(()=>"fp"),fire:{shooters:[p],hits:{[p]:h.slice()},kind:"comp",from:k,cnt:cntShots},stages:stg,cmds:[]});
+    const stg=compStages(p,k,cntShots,{lbl:firstLbl||{ar:"فحص لجنة الحكام",en:"Jury check"},secs:10,say:null,hint:{ar:"اللاعبات الأخريات في انتظار.",en:"The other finalists stand by."}});
+    push({ph:n<=4?1:2,tag:{ar:"استكمال المجموعة",en:"Series completion"},title,desc,ref,pos:pm(()=>"fp"),fire:{shooters:[p],hits:{[p]:h.slice()},kind:"comp",from:k,cnt:cntShots},stages:stg,cmds:cmdsFrom(stg)});
   }
   function incidents(n,inc){
     const ph=n<=4?1:2;
-    inc.forEach(x=>{ const p=x.p, a=A[p]; if(a.status!=="active"){ bad=true; return; }
-      if(x.t==="early"){ a.pen[n]=(a.pen[n]||0)-1; irrNotes.push({ar:`طلقة قبل الأخضر (${p}، المجموعة ${n})`,en:`shot before green (${p}, series ${n})`});
+    inc.forEach(x=>{ const p=x.p, a=A[p]; if(skip(x)) return;
+      if(x.t==="early"){ penalize(p,n,-1,"EF",{ar:"طلقة قبل الضوء الأخضر",en:"shot before the green light"},"6.17.1.14 j"); irrNotes.push({ar:`طلقة قبل الأخضر (${p}، المجموعة ${n})`,en:`shot before green (${p}, series ${n})`});
         irrStep(ph,p,"#E5A23A",{ar:`مخالفة: طلقة قبل الضوء الأخضر (${p})`,en:`Irregularity: shot before the green light (${p})`},
-          {ar:`في المجموعة ${n} أطلقت {${p}} الطلقة ${x.shot+1} بعد أمر ATTENTION وقبل إضاءة الضوء الأخضر. تُحتسب هذه الطلقة عدم إصابة، ويُخصم إصابة واحدة من نتيجة المجموعة ${n}.`,en:`In series ${n} {${p}} fires shot ${x.shot+1} after ATTENTION but before the green light. That shot is scored as a miss and 1 hit is deducted from series ${n}.`},"6.17.1.14 j"); }
+          {ar:`في المجموعة ${n} أطلقت {${p}} الطلقة ${x.shot+1} بعد أمر ATTENTION وقبل إضاءة الضوء الأخضر. تُحتسب هذه الطلقة عدم إصابة، ويُخصم إصابة واحدة من نتيجة المجموعة ${n}.`,en:`In series ${n} {${p}} fires shot ${x.shot+1} after ATTENTION but before the green light. That shot is scored as a miss and 1 hit is deducted from series ${n}.`},"6.17.1.14 j",croPen(p,"SHOT BEFORE THE GREEN LIGHT. ONE HIT PENALTY.")); }
       else if(x.t==="ready"){ a.green++;
-        if(a.green===1){ a.pen[n]=(a.pen[n]||0)-2; irrNotes.push({ar:`كارت أخضر (${p}، المجموعة ${n})`,en:`green card (${p}, series ${n})`});
+        if(a.green===1){ penalize(p,n,-2,"RP",{ar:"وضع الاستعداد (كارت أخضر)",en:"READY position (Green Card)"},"6.17.5 j"); irrNotes.push({ar:`كارت أخضر (${p}، المجموعة ${n})`,en:`green card (${p}, series ${n})`});
           irrStep(ph,p,"#2FB463",{ar:`كارت أخضر: وضع الاستعداد (${p})`,en:`Green Card: READY position (${p})`},
-            {ar:`أشار عضوان من لجنة الحكام إلى أن {${p}} رفعت ذراعها مبكراً في المجموعة ${n}. في النهائي لا يوجد إنذار: خصم إصابتين (2) من نتيجة المجموعة ${n} (كارت أخضر).`,en:`Two Jury Members signal that {${p}} raised her arm too soon in series ${n}. No warning in a Final: 2 hits are deducted from series ${n} (Green Card).`},"6.17.5 j"); }
-        else { a.status="dsq"; a.last=null; irrNotes.push({ar:`كارت أحمر (${p}، المجموعة ${n})`,en:`red card (${p}, series ${n})`});
+            {ar:`أشار عضوان من لجنة الحكام إلى أن {${p}} رفعت ذراعها مبكراً في المجموعة ${n}. في النهائي لا يوجد إنذار: خصم إصابتين (2) من نتيجة المجموعة ${n} (كارت أخضر).`,en:`Two Jury Members signal that {${p}} raised her arm too soon in series ${n}. No warning in a Final: 2 hits are deducted from series ${n} (Green Card).`},"6.17.5 j",croPen(p,"READY POSITION VIOLATION. TWO HITS PENALTY.")); }
+        else { a.status="dsq"; a.last=null; penalize(p,n,0,"DSQ",{ar:"مخالفة ثانية لوضع الاستعداد (كارت أحمر)",en:"second READY position violation (Red Card)"},"6.17.5 j"); irrNotes.push({ar:`كارت أحمر (${p}، المجموعة ${n})`,en:`red card (${p}, series ${n})`});
           irrStep(ph,p,"#D93B36",{ar:`كارت أحمر: استبعاد (${p})`,en:`Red Card: disqualified (${p})`},
-            {ar:`مخالفة ثانية لوضع الاستعداد من {${p}} في المجموعة ${n}، بإشارة عضوين من لجنة الحكام. المخالفة الثانية في النهائي تعني الاستبعاد (كارت أحمر).`,en:`A second READY position violation by {${p}} in series ${n}, signalled by two Jury Members. A second violation in a Final means disqualification (Red Card).`},"6.17.5 j"); } }
+            {ar:`مخالفة ثانية لوضع الاستعداد من {${p}} في المجموعة ${n}، بإشارة عضوين من لجنة الحكام. المخالفة الثانية في النهائي تعني الاستبعاد (كارت أحمر).`,en:`A second READY position violation by {${p}} in series ${n}, signalled by two Jury Members. A second violation in a Final means disqualification (Red Card).`},"6.17.5 j",croPen(p,"SECOND READY POSITION VIOLATION. DISQUALIFIED.")); } }
       else if(x.t==="claim"){ irrNotes.push({ar:`اعتراض على قيمة طلقة (${p}، المجموعة ${n})`,en:`claim of shot value (${p}, series ${n})`});
         irrStep(ph,p,"#7A63E0",{ar:`اعتراض على قيمة طلقة: مرفوض (${p})`,en:`Claim of shot value: not permitted (${p})`},
           {ar:`الطلقة ${x.shot+1} للاعبة {${p}} في المجموعة ${n} سجّلت 10.1 (عدم إصابة)، وتعترض اللاعبة بأنها 10.2 (إصابة). الاحتجاجات على قيمة الطلقات أو عددها غير مسموح بها في النهائيات، فتبقى النتيجة كما هي وتظل الطلقة عدم إصابة.`,en:`Shot ${x.shot+1} of {${p}} in series ${n} shows 10.1 (a miss) and she claims it should be 10.2 (a hit). Score protests regarding the value or number of shots are not permitted in Finals, so the result stands and the shot remains a miss.`},"6.17.1.7 · 6.17.5 c"); }
@@ -672,14 +725,46 @@ function simulate(plan,names,quick){
           irrStep(ph,p,"#E5A23A",{ar:`عطل مسموح به: ${p} تستكمل المجموعة`,en:`ALLOWABLE malfunction: ${p} completes the series`},
             {ar:`توقف مسدس {${p}} بعد الطلقة ${k} في المجموعة ${n}، وقرر ضابط الميدان أن العطل مسموح به. هذا أول ادعاء لها في النهائي، فتستكمل المجموعة فوراً بينما تبقى اللاعبات الأخريات في حالة انتظار، ولها 15 ثانية لتكون جاهزة.`,en:`{${p}}'s pistol stops after shot ${k} in series ${n} and the Range Officer rules the malfunction ALLOWABLE. It is her first claim in the Final, so she completes the series immediately while the other finalists stand by; she has 15 seconds to be ready.`},"6.17.5 k");
           const h=a.ser[n]; for(let j=k;j<5;j++) h[j]=plan.comp[p][j]; a.last=h;
-          const stg=[{lbl:{ar:"الاستعداد للاستكمال",en:"Ready for completion"},secs:15,say:null,hint:{ar:"15 ثانية لتكون جاهزة، والأخريات في انتظار.",en:"15 seconds to be ready; the others stand by."}}];
-          for(let j=k;j<5;j++){ stg.push({lbl:{ar:`أحمر · الطلقة ${j+1}`,en:`Red · shot ${j+1}`},secs:7,say:null,light:"red",hint:{ar:"وضع الاستعداد.",en:"READY position."}}); stg.push({lbl:{ar:`أخضر · الطلقة ${j+1}`,en:`Green · shot ${j+1}`},secs:3,say:null,light:"green",hint:{ar:"3 ثوانٍ للطلقة.",en:"3 seconds for the shot."}}); }
+          const stg=compStages(p,k,5-k);
           push({ph,tag:{ar:"استكمال المجموعة",en:"Series completion"},title:{ar:`استكمال المجموعة ${n}: ${p} (${5-k} طلقات)`,en:`Series ${n} completion: ${p} (${5-k} shot${5-k>1?"s":""})`},
-            desc:{ar:`{${p}} تستكمل الطلقات المتبقية فقط بنظام الرمي السريع. الطلقات غير المُطلقة أو التي لا تصيب الهدف تُحتسب عدم إصابة، وتُسجل المجموعة بالطريقة العادية ويُبلّغ عن الاستكمال في نموذج IR.`,en:`{${p}} fires only the remaining shots in the rapid-fire sequence. Shots not fired or not hitting the target count as misses; the series is scored normally and the completion is reported on Form IR.`},
-            ref:"6.17.5 k · 8.9.4.6",pos:pm(()=>"fp"),fire:{shooters:[p],hits:{[p]:h.slice()},kind:"comp",from:k},stages:stg,cmds:[]}); }
+            desc:{ar:`ينادي رئيس ضباط الميدان {${p}} فقط: The next Command is for Ms. … ONLY: FOR THE SERIES COMPLETION … READY، ولديها 15 ثانية لتكون جاهزة، ثم ATTENTION والضوء الأحمر، وبعد آخر طلقة STOP. تستكمل الطلقات المتبقية فقط بنظام الرمي السريع. الطلقات غير المُطلقة أو التي لا تصيب الهدف تُحتسب عدم إصابة، وتُسجل المجموعة بالطريقة العادية ويُبلّغ عن الاستكمال في نموذج IR.`,en:`The CRO calls {${p}} only: The next Command is for Ms. … ONLY: FOR THE SERIES COMPLETION … READY. She has 15 seconds to be ready, then ATTENTION and red lights, and STOP after the last shot. She fires only the remaining shots in the rapid-fire sequence. Shots not fired or not hitting the target count as misses; the series is scored normally and the completion is reported on Form IR.`},
+            ref:"6.17.5 k · 8.9.4.6",pos:pm(()=>"fp"),fire:{shooters:[p],hits:{[p]:h.slice()},kind:"comp",from:k},stages:stg,cmds:cmdsFrom(stg)}); }
         else { a.malf++; irrNotes.push({ar:`عطل آخر (${p}، المجموعة ${n})`,en:`further malfunction (${p}, series ${n})`});
           irrStep(ph,p,"#D93B36",{ar:`عطل آخر: لا استكمال (${p})`,en:`Further malfunction: no completion (${p})`},
             {ar:`توقف مسدس {${p}} مرة أخرى بعد الطلقة ${x.shot} في المجموعة ${n}. يُسمح بادعاء عطل واحد فقط في النهائي، وفي أي عطل لاحق لا يُسمح باستكمال المجموعة وتُحتسب الإصابات الظاهرة فقط.`,en:`{${p}}'s pistol stops again after shot ${x.shot} in series ${n}. Only one malfunction may be claimed in a Final; for any further malfunction no series completion is permitted and only the displayed hits count.`},"6.17.5 k"); } }
+      else if(x.t==="nam"){ a.malf++; irrNotes.push({ar:`عطل غير مسموح به (${p}، المجموعة ${n})`,en:`NON-ALLOWABLE malfunction (${p}, series ${n})`});
+        irrStep(ph,p,"#D93B36",{ar:`عطل غير مسموح به: لا استكمال (${p})`,en:`NON-ALLOWABLE malfunction: no completion (${p})`},
+          {ar:`توقف مسدس {${p}} بعد الطلقة ${x.shot} في المجموعة ${n}، وقرر ضابط الميدان أن العطل غير مسموح به. كل طلقة لم تُطلق تُحتسب عدم إصابة، ولا يُسمح بالإعادة أو الاستكمال، وتُحتسب فقط الطلقات التي أُطلقت. هذا هو العطل الوحيد الذي يجوز لها الادعاء به في النهائي. لا يوجد خصم إضافي في نهائي مسدس 25م سيدات. لا يُصدر رئيس ضباط الميدان أي إعلان حتى يُحسم الموقف.`,
+           en:`{${p}}'s pistol stops after shot ${x.shot} in series ${n} and the Range Officer rules the malfunction NON-ALLOWABLE. Every shot not fired is scored as a miss, no re-fire or completion is permitted and only the shots fired count. This was her one malfunction claim in the Final. There is no extra deduction in the 25m Pistol Women Final. The CRO makes no announcement until the situation is resolved.`},"6.17.5 k · 8.9.4.4"); }
+      else if(x.t==="lateshot"){ irrNotes.push({ar:`طلقة متأخرة (${p}، المجموعة ${n})`,en:`late shot (${p}, series ${n})`});
+        irrStep(ph,p,"#E5A23A",{ar:`طلقة متأخرة بعد انطفاء الضوء الأخضر (${p})`,en:`Late shot after the green light (${p})`},
+          {ar:`في المجموعة ${n} أطلقت {${p}} الطلقة ${x.shot+1} بعد انطفاء الضوء الأخضر (3.1 ثانية، مع زمن لاحق 0.2 ثانية يسجل فيه الهدف الطلقة الصحيحة). الطلقة خارج الزمن تُحتسب عدم إصابة. لا تنص قواعد نهائي مسدس 25م سيدات على خصم إضافي لها.`,
+           en:`In series ${n} {${p}} fires shot ${x.shot+1} after the green light has gone off (3.1 seconds, plus a 0.2-second after-time in which the target still records a valid shot). A shot outside the time is scored as a miss. The 25m Pistol Women Final rules give no extra deduction for it.`},"8.7.6.4 · 6.17.5 c"); }
+      else if(x.t==="extra"){ penalize(p,n,-2,"XS",{ar:"طلقة إضافية",en:"extra shot"},"6.17.1.14 l");
+        irrNotes.push({ar:`طلقة إضافية (${p}، المجموعة ${n})`,en:`extra shot (${p}, series ${n})`});
+        irrStep(ph,p,"#E5A23A",{ar:`مخالفة: طلقة إضافية (${p})`,en:`Irregularity: extra shot (${p})`},
+          {ar:`أطلقت {${p}} طلقة سادسة في المجموعة ${n}. تُلغى الطلقة الإضافية، ويُخصم إصابتان (2) من نتيجة المجموعة ${n}، وهي آخر مجموعة صحيحة.`,
+           en:`{${p}} fires a sixth shot in series ${n}. The extra shot is nullified and 2 hits are deducted from series ${n}, the last correct series.`},"6.17.1.14 l · 8.8.2.1",croPen(p,"EXTRA SHOT. TWO HITS PENALTY.")); }
+      else if(x.t==="coach"){ penalize(p,n,-2,"CO",{ar:"توجيه لفظي متكرر",en:"repeated verbal coaching"},"6.12.5.5");
+        irrNotes.push({ar:`توجيه لفظي متكرر (${p}، المجموعة ${n})`,en:`repeated verbal coaching (${p}, series ${n})`});
+        irrStep(ph,p,"#E5A23A",{ar:`مخالفة: توجيه لفظي بعد إنذار (${p})`,en:`Irregularity: verbal coaching after a warning (${p})`},
+          {ar:`في نهائي مسدس 25م سيدات يُسمح بالتوجيه غير اللفظي فقط (التوجيه اللفظي مسموح فقط في مناطق التعمير في نهائي المسدس السريع رجال). تلقّى مدرب {${p}} إنذاراً (كارت أصفر) بسبب التوجيه اللفظي، ثم كرره أثناء المجموعة ${n}. في حالة التكرار يُخصم إصابتان (2) من نتيجة اللاعبة في المجموعة ${n}، ولابد أن يغادر مسؤول الفريق محيط خط الرمي.`,
+           en:`In the 25m Pistol Women Final only non-verbal coaching is permitted (verbal coaching is allowed only in the loading areas of the Rapid-Fire Pistol Men Final). {${p}}'s coach has already received a warning (Yellow Card) for verbal coaching and does it again during series ${n}. For a repeat, 2 hits are deducted from her series ${n} and the team official must leave the vicinity of the firing line.`},"6.17.1.14 o · 6.12.5.5",croPen(p,"COACHING VIOLATION. TWO HITS PENALTY.")); }
+      else if(x.t==="protest"){ penalize(p,n,-2,"PR",{ar:"احتجاج غير مقبول",en:"protest not upheld"},"6.17.1.13 d");
+        irrNotes.push({ar:`احتجاج غير مقبول (${p}، المجموعة ${n})`,en:`protest not upheld (${p}, series ${n})`});
+        irrStep(ph,p,"#7A63E0",{ar:`احتجاج غير مقبول (${p})`,en:`Protest not upheld (${p})`},
+          {ar:`بعد STOP في المجموعة ${n} رفعت {${p}} يدها واحتجت شفهياً على قرار للجنة الحكام في تلك المجموعة. الاحتجاج في النهائيات شفهي وفوري ولا رسوم له، وتفصل فيه لجنة حكام احتجاج النهائيات فوراً ولا يجوز الاستئناف على قرارها. الاحتجاج غير مقبول، فيُخصم إصابتان (2) من نتيجة المجموعة ${n} المرتبطة بالاحتجاج.`,
+           en:`After STOP in series ${n} {${p}} raises her hand and protests verbally against a Jury decision in that series. A protest in a Final is verbal and immediate, with no fee; the Finals Protest Jury decides at once and its decision may not be appealed. The protest is not upheld, so 2 hits are deducted from series ${n}, the series the protest relates to.`},"6.17.1.13 · 6.17.1.10 d",croPen(p,"PROTEST NOT UPHELD. TWO HITS PENALTY.")); }
+      else if(x.t==="false"){ penalize(p,n,-2,"FI",{ar:"معلومات كاذبة",en:"false information"},"6.12.6.1 c");
+        irrNotes.push({ar:`معلومات كاذبة (${p}، المجموعة ${n})`,en:`false information (${p}, series ${n})`});
+        irrStep(ph,p,"#7A63E0",{ar:`مخالفة: معلومات كاذبة للجنة الحكام (${p})`,en:`Irregularity: false information to the Jury (${p})`},
+          {ar:`طلبت لجنة الحكام من {${p}} تفسيراً لحادثة في المجموعة ${n}، فأعطت عن وعي وعلم معلومات كاذبة. يُخصم إصابتان (2) من آخر مجموعة رُميت قبل سؤالها (المجموعة ${n})، ويجوز الاستبعاد في الحالات الجسيمة.`,
+           en:`The Jury asks {${p}} to explain an incident in series ${n} and she consciously and knowingly gives false information. 2 hits are deducted from the last series fired before she was questioned (series ${n}); in serious cases she may be disqualified.`},"6.12.6.1 c",croPen(p,"FALSE INFORMATION TO THE JURY. TWO HITS PENALTY.")); }
+      else if(x.t==="safety"){ a.status="dsq"; a.last=null; penalize(p,n,0,"DSQ",{ar:"مخالفة سلامة جسيمة",en:"serious safety violation"},"6.12.6.3");
+        irrNotes.push({ar:`مخالفة سلامة جسيمة: استبعاد (${p}، المجموعة ${n})`,en:`serious safety violation: DSQ (${p}, series ${n})`});
+        irrStep(ph,p,"#D93B36",{ar:`كارت أحمر: مخالفة سلامة جسيمة (${p})`,en:`Red Card: serious safety violation (${p})`},
+          {ar:`بعد STOP في المجموعة ${n} استدارت {${p}} ومسدسها معمّر وفوهته بعيدة عن اتجاه الميدان. تقرر لجنة الحكام بالأغلبية أنها خالفت قاعدة سلامة بطريقة خطرة، فلابد من استبعادها (كارت أحمر). تُدرج في آخر القائمة DSQ وتتقدم باقي اللاعبات، ويستمر جدول الإقصاء مع اللاعبات المتبقيات.`,
+           en:`After STOP in series ${n} {${p}} turns round with a loaded pistol pointing away from the range. The Jury decides by majority that she violated a safety rule in a dangerous manner, so she must be disqualified (Red Card). She is listed last as DSQ, the others move up, and the elimination schedule continues with the remaining finalists.`},"6.12.6.3 · 6.12.6.2 c",croPen(p,"DISQUALIFIED.")); }
     });
   }
   function results(n){
@@ -734,7 +819,7 @@ function simulate(plan,names,quick){
       ref:"6.17.5 i",pos:pm(p=>A[p].medal?"fop":"fp"),stages:stg,cmds:cmdsFrom(stg)});
   }
   series(1);
-  return {steps,events,bad,irrNotes};
+  return {steps,events,bad,irrNotes,skipped};
 }
 
 /* ================= state ================= */
@@ -746,7 +831,8 @@ function hasName(p){ const i=POS.indexOf(p); return USE_NAMES && ENTRIES[i].name
 function computeNames(){ NAMES=POS.map(p=>hasName(p)?ENTRIES[POS.indexOf(p)].name.trim().toUpperCase():"ATHLETE "+p); }
 computeNames();
 let IRRN=[], SCEN=0, PLAN=null, STEPS=[], EVENTS=[], I=0, SPEED=1, playT=null, PLAYING=false, PAUSED=false, playDue=0, playLeft=0;
-function rebuild(keepI){ const r=simulate(PLAN,NAMES,false); STEPS=r.steps; EVENTS=r.events; IRRN=r.irrNotes; if(!keepI) I=0; I=Math.min(I,STEPS.length-1); $("seek").max=STEPS.length-1; }
+let USER_IRR=[], SKIPPED=[], UID=0;
+function rebuild(keepI){ const r=simulate(Object.assign({},PLAN,{irr:(PLAN.irr||[]).concat(USER_IRR.map(x=>Object.assign({},x,{user:true})))}),NAMES,false); SKIPPED=r.skipped||[]; STEPS=r.steps; EVENTS=r.events; IRRN=r.irrNotes; if(!keepI) I=0; I=Math.min(I,STEPS.length-1); $("seek").max=STEPS.length-1; }
 function newScenario(k){ SCEN=k; PLAN=planFor(k); rebuild(false); stopPlay(); closeTrainer(); $("gate").hidden=true; render(false); }
 
 /* ================= field ================= */
@@ -882,7 +968,49 @@ function renderField(animate){
 
 /* ================= render ================= */
 function chipify(s){return esc(s).replace(/\{([A-H])\}/g,(m,p)=>chip(p))}
-function render(animate){
+/* ================= add an irregularity or penalty ================= */
+const AIT=[
+ {t:"late",w:"pre",l:{ar:"تأخر في الحضور (−2)",en:"Late reporting (−2)"}},
+ {t:"load",w:"pre",l:{ar:"تعمير ورمي قبل LOAD (استبعاد)",en:"Loading and firing before LOAD (DSQ)"}},
+ {t:"dry",w:"sight",l:{ar:"رمي جاف في غير وقت الإعداد (−1)",en:"Dry firing outside preparation (−1)"}},
+ {t:"smalf",w:"sight",l:{ar:"عطل في مجموعة الاختبار",en:"Malfunction in the sighting series"}},
+ {t:"snoreg",w:"sight",l:{ar:"الهدف لم يسجل طلقة اختبار",en:"Target fails to register a sighting shot"}},
+ {t:"pre",w:"m",l:{ar:"طلقة قبل ATTENTION (−1)",en:"Shot before ATTENTION (−1)"}},
+ {t:"early",w:"m",l:{ar:"طلقة قبل الضوء الأخضر (−1)",en:"Shot before the green light (−1)"}},
+ {t:"lateshot",w:"m",l:{ar:"طلقة متأخرة بعد الضوء الأخضر (عدم إصابة)",en:"Late shot after the green light (miss)"}},
+ {t:"extra",w:"m",l:{ar:"طلقة إضافية (−2)",en:"Extra shot (−2)"}},
+ {t:"ready",w:"m",l:{ar:"وضع الاستعداد: كارت أخضر −2، والثانية كارت أحمر",en:"READY position: Green Card −2, second: Red Card"}},
+ {t:"malf",w:"m",l:{ar:"عطل مسموح به (استكمال، واللاحق بلا استكمال)",en:"ALLOWABLE malfunction (completion; any further: none)"}},
+ {t:"nam",w:"m",l:{ar:"عطل غير مسموح به (بلا استكمال)",en:"NON-ALLOWABLE malfunction (no completion)"}},
+ {t:"zero",w:"m",l:{ar:"صفر غير متوقع: استكمال بطلقة واحدة",en:"Unexpected zero: one-shot completion"}},
+ {t:"zeroR",w:"m",l:{ar:"صفر غير متوقع: نقل إلى هدف احتياطي",en:"Unexpected zero: move to a reserve target"}},
+ {t:"claim",w:"m",l:{ar:"اعتراض على قيمة طلقة (غير مسموح)",en:"Claim of shot value (not permitted)"}},
+ {t:"coach",w:"m",l:{ar:"توجيه لفظي بعد إنذار (−2)",en:"Verbal coaching after a warning (−2)"}},
+ {t:"protest",w:"m",l:{ar:"احتجاج غير مقبول (−2)",en:"Protest not upheld (−2)"}},
+ {t:"false",w:"m",l:{ar:"معلومات كاذبة للجنة الحكام (−2)",en:"False information to the Jury (−2)"}},
+ {t:"safety",w:"m",l:{ar:"مخالفة سلامة جسيمة (استبعاد)",en:"Serious safety violation (DSQ)"}}];
+let AI_KEY="";
+function renderAddIrr(force){ const tt=t(); if(!$("addirr")) return;
+  const key=lang+"|"+NAMES.join(",")+"|"+USE_NAMES;
+  if(force||key!==AI_KEY){ AI_KEY=key; const sp=$("ai_p"), ss=$("ai_s"), stp=$("ai_t"); const vp=sp.value||"A", vs=ss.value||"m1", vt=stp.value||"ready";
+    $("ai_h").textContent=tt.aiH; $("ai_add").textContent=tt.aiAdd; $("ai_help").textContent=tt.aiHelp; $("ai_lt").textContent=tt.aiLt; $("ai_lp").textContent=tt.aiLp; $("ai_ls").textContent=tt.aiLs;
+    const grp=[["m",tt.aiWhen[2]+" 1–10"],["pre",tt.aiWhen[0]],["sight",tt.aiWhen[1]]];
+    stp.innerHTML=grp.map(([w,g])=>`<optgroup label="${esc(g)}">${AIT.filter(x=>x.w===w).map(x=>`<option value="${x.t}">${esc(L(x.l))}</option>`).join("")}</optgroup>`).join(""); stp.value=vt;
+    sp.innerHTML=POS.map(p=>`<option value="${p}">${p}${hasName(p)?" · "+esc(NAMES[POS.indexOf(p)]):""}</option>`).join(""); sp.value=vp;
+    const d=AIT.find(x=>x.t===stp.value)||AIT[0];
+    ss.innerHTML=d.w==="m"?[1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="m${n}">${esc(tt.aiWhen[2])} ${n}</option>`).join(""):`<option value="${d.w}">${esc(tt.aiWhen[d.w==="pre"?0:1])}</option>`;
+    ss.disabled=d.w!=="m"; if(d.w==="m"&&/^m\d+$/.test(vs)) ss.value=vs; }
+  $("ai_list").innerHTML=USER_IRR.map(x=>{ const d=AIT.find(y=>y.t===x.t); const off=SKIPPED.includes(x.id); const when=x.s?tt.aiWhen[2]+" "+x.s:tt.aiWhen[d.w==="pre"?0:1];
+    return `<li class="${off?"skip":""}"><span><span class="t">${x.p} · ${esc(when)} · ${esc(L(d.l))}</span>${off?` <em class="small">(${esc(tt.aiOut)})</em>`:""}</span><button class="btn" data-rm="${x.id}" aria-label="${esc(tt.aiRm)}" title="${esc(tt.aiRm)}">✕</button></li>`; }).join(""); }
+$("ai_t").onchange=()=>renderAddIrr(true);
+$("ai_add").onclick=()=>{ const p=$("ai_p").value, w=$("ai_s").value, tp=$("ai_t").value; if(!tp||!p) return;
+  const rr=(a,b)=>a+Math.floor(Math.random()*(b-a+1)); const x={id:++UID,t:tp,p};
+  if(w.charAt(0)==="m") x.s=+w.slice(1);
+  x.shot=(tp==="malf"||tp==="nam"||tp==="smalf")?rr(1,4):tp==="snoreg"?rr(0,3):rr(0,4);
+  USER_IRR.push(x); stopPlay(); closeTrainer(); $("gate").hidden=true; rebuild(true); render(false); };
+$("ai_list").addEventListener("click",e=>{ const b=e.target.closest("[data-rm]"); if(!b) return; const id=+b.dataset.rm;
+  USER_IRR=USER_IRR.filter(x=>x.id!==id); stopPlay(); closeTrainer(); $("gate").hidden=true; rebuild(true); render(false); });
+function render(animate){ renderAddIrr();
   const tt=t(); const st=STEPS[I];
   document.documentElement.lang=lang; document.documentElement.dir=document.body.dir=(lang==="ar"?"rtl":"ltr");
   $("eyebrow").textContent=tt.eyebrow; $("h1").textContent=tt.h1; $("lead").textContent=tt.lead; $("byline").textContent=tt.by; $("bylinefoot").textContent=tt.byf; $("designer").textContent=tt.des; $("designerfoot").textContent=tt.des; $("langbtn").textContent=tt.lang;
@@ -959,9 +1087,13 @@ function renderResults(){
     const md=r.place&&r.place<=3&&(r.status!=="active"||r.place===1)?"med-"+({1:"g",2:"s",3:"b"}[r.place]):"";
     const el=r.status==="dsq"||(r.status!=="active"&&r.place>3)?"elim":"";
     h+=`<tr class="${r.status!=="active"?"out":""} ${el} ${md} ${st.tie&&st.tie.includes(p)?"tie":""} ${nw.includes(p)?"justout":""}"><td>${chip(p)}${nameTag(p)}${nw.includes(p)?` <span class="pill justout">${esc(st.board[p].medal?t().st[st.board[p].medal]:st.res[p].status==="dsq"?"DSQ":t().st.elimNow)}</span>`:""}</td>`;
-    for(let s=1;s<=10;s++) h+=`<td class="${cs===s?"cur":""}">${r.ser[s]!=null?r.ser[s]+(r.pen&&r.pen[s]?`<sup style="color:var(--bad)">${r.pen[s]}</sup>`:""):""}</td>`;
+    for(let s=1;s<=10;s++){ const pn=r.pen&&r.pen[s]&&r.ser[s]!=null; const pc=(r.pl||[]).filter(x=>x.s===s&&x.v).map(x=>x.code);
+      h+=`<td class="${cs===s?"cur":""}${pn?" penc":""}">${r.ser[s]!=null?r.ser[s]+(pn?`<span class="pd">${String(r.pen[s]).replace("-","−")}</span>${pc.map(c=>`<span class="pcd">${esc(c)}</span>`).join("")}`:""):""}</td>`; }
     h+=`<td>${r.so.join(" / ")}</td><td class="tot">${Object.keys(r.ser).length?r.total:"–"}</td><td class="rk">${rk}</td></tr>`;});
   $("results").innerHTML=h+"</tbody>";
+  /* penalties applied so far: athlete, series, deduction + code, reason, rule */
+  const pls=[]; POS.forEach(p=>(st.res[p].pl||[]).forEach(x=>pls.push(Object.assign({p},x))));
+  const pb=$("penlist"); if(pb){ pb.hidden=!pls.length; pb.innerHTML=pls.length?`<b>${esc(tt.penH)}</b><ul>${pls.map(x=>`<li>${chip(x.p)}${nameTag(x.p)} · ${x.s?esc(tt.serL)+" "+x.s:esc(tt.befL)} · <span class="pv">${x.code==="DSQ"?"DSQ":String(x.v).replace("-","−")+" "+esc(x.code)}</span> · ${esc(L(x.lbl))} <span class="small">(ISSF ${esc(x.ref)})</span></li>`).join("")}</ul>`:""; }
 }
 
 /* ================= navigation ================= */
@@ -1147,7 +1279,7 @@ const INFOS=[
  {h:{ar:"الأهداف ونقاط الرمي",en:"Targets & firing points"},p:{ar:"مجموعتان من خمسة (5) أهداف تقدير الكتروني 25م: A-B-R1-C-D-E-F-R2-G-H. توزع اللاعبات الثماني على A–H بالقرعة العشوائية، وR1 وR2 احتياطي.",en:"Two groups of five 25m ESTs: A-B-R1-C-D-E-F-R2-G-H. The eight finalists are placed on A–H by random draw; R1 and R2 are reserves."}},
  {h:{ar:"الشكل والإصابة",en:"Format & hit"},p:{ar:"10 مجموعات من 5 طلقات رمي سريع يرمينها معاً. يبدأ النهائي من الصفر، والنتائج تراكمية. أي طلقة 10.2 أو أعلى على هدف المسدس السريع إصابة.",en:"10 series of 5 rapid-fire shots, all athletes together. The Final starts from zero and results are cumulative. Any shot of 10.2 or higher on the rapid-fire target is a hit."}},
  {h:{ar:"الإقصاء وفض التعادل",en:"Eliminations & ties"},p:{ar:"بعد المجموعة 4 تخرج الثامنة، ثم واحدة بعد كل مجموعة حتى البرونزية بعد 9، والفضية والذهبية بعد 10. التعادل على مركز الإقصاء: مجموعات فض تعادل من 5 طلقات حتى يُفض.",en:"After series 4 the 8th place goes, then one after each series: bronze after 9, silver and gold after 10. A tie for an elimination place: 5-shot tie-breaking series until it is broken."}},
- {h:{ar:"الخصومات",en:"Deductions"},p:{ar:"وضع الاستعداد: خصم إصابتين بلا إنذار، والتكرار استبعاد. الرمي الجاف خارج وقت الإعداد: خصم إصابة. طلقة قبل الأخضر بعد ATTENTION: عدم إصابة وخصم إصابة. المخالفة قبل أول طلقة مباراة تُخصم من المجموعة الأولى.",en:"READY position: −2 hits with no warning; a repeat means DSQ. Dry firing outside preparation: −1 hit. A shot before green after ATTENTION: miss and −1 hit. A violation before the first match shot is deducted from series 1."}},
+ {h:{ar:"الخصومات",en:"Deductions"},p:{ar:"وضع الاستعداد: خصم إصابتين بلا إنذار، والتكرار استبعاد. الرمي الجاف خارج وقت الإعداد: خصم إصابة. طلقة قبل الأخضر بعد ATTENTION: عدم إصابة وخصم إصابة. طلقة إضافية، أو احتجاج غير مقبول، أو معلومات كاذبة: خصم إصابتين. التأخر في الحضور: خصم إصابتين من أول إصابتين. المخالفة قبل أول طلقة مباراة تُخصم من المجموعة الأولى، ولا تقل نتيجة أي مجموعة عن الصفر.",en:"READY position: −2 hits with no warning; a repeat means DSQ. Dry firing outside preparation: −1 hit. A shot before green after ATTENTION: miss and −1 hit. Extra shot, protest not upheld or false information: −2 hits. Late reporting: −2 from the first hits. A violation before the first match shot is deducted from series 1, and no series score goes below zero."}},
  {h:{ar:"شكاوى الأهداف والاعتراضات",en:"Target complaints & claims"},p:{ar:"صفر غير متوقع في المباراة: تفحص لجنة الحكام الهدف، وما لم يوجد دليل موثوق على عدم الإصابة تُستكمل المجموعة بطلقة واحدة. إذا لم تُسجل تُنقل اللاعبة إلى هدف احتياطي. الاعتراض على قيمة الطلقات أو عددها غير مسموح في النهائيات.",en:"Unexpected zero in the match: the Jury examines the target; unless there is credible evidence of a miss, a one-shot series completion is fired. If it does not register, the athlete moves to a reserve target. Claims on the value or number of shots are not permitted in Finals."}},
  {h:{ar:"الأعطال",en:"Malfunctions"},p:{ar:"لا ادعاء بعطل في الاختبار. عطل واحد فقط في النهائي: المسموح به في مجموعة مباراة تُستكمل المجموعة فوراً (15 ثانية للاستعداد) والباقيات في انتظار. أي عطل لاحق: لا استكمال وتُحتسب الإصابات الظاهرة.",en:"No malfunction claims in sighting. Only one claim in the Final: an ALLOWABLE one in a match series is completed at once (15 seconds to be ready) while the others stand by. Any further malfunction: no completion, displayed hits count."}}
 ];
@@ -1160,6 +1292,8 @@ const IRRT=[
  {h:{ar:"مخالفة ثانية لوضع الاستعداد",en:"Second READY position violation"},p:{ar:"استبعاد (كارت أحمر).",en:"Disqualification (Red Card)."},r:"6.17.5 j",sc:5,nth:2},
  {h:{ar:"طلقة قبل الضوء الأخضر بعد أمر ATTENTION",en:"Shot before the green light, after ATTENTION"},p:{ar:"تُحتسب الطلقة عدم إصابة ويُخصم إصابة واحدة من نتيجة المجموعة.",en:"That shot is a miss and 1 hit is deducted from the series."},r:"6.17.1.14 j",sc:6},
  {h:{ar:"طلقة قبل بداية المجموعة (قبل ATTENTION)",en:"Shot before the series has started (before ATTENTION)"},p:{ar:"لا تُحتسب طلقة مباراة، ويُخصم إصابة واحدة من المجموعة المعادة أو المستكملة، وتتصرف اللاعبة وفق القاعدة 8.8.2.3.",en:"Not counted as a competition shot; 1 hit is deducted from the repeated or completed series; the athlete acts per Rule 8.8.2.3."},r:"6.17.1.14 j",sc:11},
+ {h:{ar:"طلقة متأخرة بعد انطفاء الضوء الأخضر",en:"Late shot, after the green light has gone off"},p:{ar:"تُحتسب عدم إصابة. لا تنص قواعد نهائي مسدس 25م سيدات على خصم إضافي.",en:"Scored as a miss. The 25m Pistol Women Final rules give no extra deduction."},r:"8.7.6.4 · 6.17.5 c",sc:16,nth:3},
+ {h:{ar:"طلقة إضافية (طلقة سادسة في المجموعة)",en:"Extra shot (a sixth shot in the series)"},p:{ar:"تُلغى الطلقة الإضافية ويُخصم إصابتان (2) من آخر مجموعة صحيحة.",en:"The extra shot is nullified and 2 hits are deducted from the last correct series."},r:"6.17.1.14 l · 8.8.2.1",sc:16,nth:2},
  {g:{ar:"التعمير والرمي الجاف",en:"Loading and dry firing"}},
  {h:{ar:"التعمير والرمي قبل أمر LOAD لمجموعة الاختبار",en:"Loading and firing before the sighting LOAD command"},p:{ar:"استبعاد.",en:"Disqualification."},r:"6.17.1.14 h",sc:12},
  {h:{ar:"رمي جاف في غير فترة الإعداد",en:"Dry firing outside the preparation period"},p:{ar:"خصم إصابة واحدة.",en:"−1 hit."},r:"6.17.1.14 e",sc:7},
@@ -1167,12 +1301,19 @@ const IRRT=[
  {g:{ar:"الأعطال",en:"Malfunctions"}},
  {h:{ar:"عطل أثناء مجموعة الاختبار",en:"Malfunction during the sighting series"},p:{ar:"لا يجوز الادعاء به ولا يُستكمل رميها.",en:"May not be claimed or completed."},r:"6.17.5 k",sc:13},
  {h:{ar:"أول عطل في مجموعة مباراة · مسموح به",en:"First malfunction in a MATCH series · ALLOWABLE"},p:{ar:"تستكمل اللاعبة المجموعة فوراً بينما تبقى الأخريات في انتظار، ولها 15 ثانية للاستعداد. يُسمح بادعاء عطل واحد فقط في النهائي ويحدد ضابط الميدان نوعه.",en:"The athlete completes the series immediately while the others stand by; she has 15 seconds to be ready. Only one claim per Final; a Range Officer decides the type."},r:"6.17.5 k · 8.9.4.6",sc:8},
- {h:{ar:"أي عطل لاحق (أو غير مسموح به)",en:"Any further malfunction (or NON-ALLOWABLE)"},p:{ar:"لا يُسمح باستكمال المجموعة وتُحتسب الإصابات الظاهرة فقط.",en:"No series completion; only the displayed hits count."},r:"6.17.5 k",sc:8,nth:2},
+ {h:{ar:"أي عطل لاحق",en:"Any further malfunction"},p:{ar:"لا يُسمح باستكمال المجموعة وتُحتسب الإصابات الظاهرة فقط.",en:"No series completion; only the displayed hits count."},r:"6.17.5 k",sc:8,nth:2},
+ {h:{ar:"عطل غير مسموح به في مجموعة مباراة",en:"NON-ALLOWABLE malfunction in a MATCH series"},p:{ar:"كل طلقة لم تُطلق تُحتسب عدم إصابة، ولا إعادة ولا استكمال. يُحسب كالعطل الوحيد المسموح بادعائه في النهائي. لا خصم إضافي في نهائي مسدس 25م سيدات.",en:"Every shot not fired is a miss; no re-fire or completion. It counts as the one malfunction that may be claimed in the Final. No extra deduction in the 25m Pistol Women Final."},r:"6.17.5 k · 8.9.4.4",sc:16,nth:5},
  {g:{ar:"شكاوى الأهداف والنتائج",en:"Target complaints and score claims"}},
  {h:{ar:"صفر غير متوقع (طلقة مفقودة) في المباراة",en:"Unexpected zero (missing shot) in the match"},p:{ar:"تفحص لجنة الحكام (العضو المسؤول، والعضو الثاني، وعضو من RTS) الهدف. ما لم يوجد دليل موثوق على عدم الإصابة، تُطلق اللاعبة طلقة استكمال واحدة وتُحتسب قيمتها بدلاً من الصفر. أثناء التأخير يُسمح للأخريات بتمارين التصويب والرمي الجاف.",en:"The Jury (Member-in-Charge, second Jury Member and one RTS) examines the target. Unless there is credible evidence of a miss, she fires a one-shot completion whose value replaces the zero. During the delay the others may do aiming exercises and dry fire."},r:"6.17.1.8 b, d",sc:9},
  {h:{ar:"طلقة الاستكمال لم تُسجل",en:"The completion shot does not register"},p:{ar:"تُنقل اللاعبة إلى هدف احتياطي (R1 أو R2) وتطلق الاستكمال عند الأمر قبل أن يستمر الرمي للجميع.",en:"The athlete moves to a reserve target (R1 or R2) and fires the completion on command before firing continues for all."},r:"6.17.1.8 c",sc:9,nth:3},
  {h:{ar:"الهدف لم يسجل طلقة في الاختبار",en:"Target fails to register a sighting shot"},p:{ar:"تطلق طلقة أخرى على نفس الهدف. إذا لم تُسجل: STOP… UNLOAD للجميع، ونقلها إلى هدف احتياطي، ثم دقيقتا إعداد وإعادة زمن الإعداد والاختبار.",en:"She fires another shot at that target. If it does not register: STOP… UNLOAD for all, move her to a reserve target, then 2 minutes preparation and the Preparation and Sighting Time restarts."},r:"6.17.1.8 a",sc:14},
- {h:{ar:"الاعتراض على قيمة الطلقة أو عدد الطلقات",en:"Claim on the value or number of shots"},p:{ar:"غير مسموح في النهائيات، وتبقى النتيجة كما هي.",en:"Not permitted in Finals; the result stands."},r:"6.17.1.7",sc:10}
+ {h:{ar:"الاعتراض على قيمة الطلقة أو عدد الطلقات",en:"Claim on the value or number of shots"},p:{ar:"غير مسموح في النهائيات، وتبقى النتيجة كما هي.",en:"Not permitted in Finals; the result stands."},r:"6.17.1.7",sc:10},
+ {h:{ar:"احتجاج غير مقبول",en:"Protest not upheld"},p:{ar:"خصم إصابتين (2) من نتيجة المجموعة المرتبطة بالاحتجاج. قرار لجنة حكام احتجاج النهائيات نهائي.",en:"−2 hits from the series the protest relates to. The Finals Protest Jury decision is final."},r:"6.17.1.13 d",sc:16,nth:6},
+ {g:{ar:"عقوبات أخرى",en:"Other penalties"}},
+ {h:{ar:"تأخر في الحضور (خلال 10 دقائق)",en:"Late reporting (within 10 minutes)"},p:{ar:"خصم إصابتين (2) من أول إصابتين للاعبة (المجموعة الأولى). أكثر من 10 دقائق: لا تبدأ، DNS، وتكون أول من يخرج.",en:"−2 hits from the athlete's first two hits (series 1). More than 10 minutes: she may not start, DNS, first athlete out."},r:"6.17.1.3 · 6.17.1.4",sc:16,nth:1},
+ {h:{ar:"توجيه لفظي في نقطة الرمي",en:"Verbal coaching at the firing point"},p:{ar:"أول مرة إنذار (كارت أصفر). في التكرار خصم إصابتين (2) ويغادر مسؤول الفريق محيط خط الرمي.",en:"First time a warning (Yellow Card). If repeated, −2 hits and the team official must leave the vicinity of the firing line."},r:"6.17.1.14 o · 6.12.5.5",sc:16,nth:4},
+ {h:{ar:"معلومات كاذبة للجنة الحكام",en:"False information to the Jury"},p:{ar:"خصم إصابتين (2) من آخر مجموعة رُميت قبل السؤال، ويجوز الاستبعاد في الحالات الجسيمة.",en:"−2 hits from the last series fired before she was questioned; disqualification in serious cases."},r:"6.12.6.1 c",sc:16,nth:7},
+ {h:{ar:"مخالفة سلامة جسيمة",en:"Serious safety violation"},p:{ar:"استبعاد (كارت أحمر) بقرار أغلبية لجنة الحكام. تُدرج في آخر القائمة DSQ وتتقدم الأخريات.",en:"Disqualification (Red Card) by majority of the Jury. Listed last as DSQ; the others move up."},r:"6.12.6.3 · 6.12.6.2 c",sc:16,nth:8}
 ];
 let IRRSHOW={};
 function renderIrr(){ const tt=t(); const nI=IRRT.filter(x=>!x.g).length, nS=Object.keys(IRRSHOW).length; $("irrall").textContent=nS>=nI?tt.hideAll:tt.revAll; $("irrsnd").textContent=SOUND?tt.snd1:tt.snd0; $("irrsnd").setAttribute("aria-pressed",SOUND); $("tab-irr").textContent=tt.tabIrr; $("irrh").textContent=tt.irrH; $("irrsub").textContent=tt.irrSub;

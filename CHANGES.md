@@ -1,3 +1,60 @@
+# 25PW Final – v24.2 "Series completion commands" (2 Dec 2026)
+
+Built on v24.1.
+
+1. ALLOWABLE malfunction: the series completion now has its own CRO commands, in the steps, the narration (man's voice) and the real-time CRO trainer:
+   "The next Command is for Ms. (Family Name) on (FP) ONLY: FOR THE SERIES COMPLETION … READY" → 15 seconds to be ready → "ATTENTION" (red lights) → 7 s red + 3 s green for each remaining shot → "STOP" right after the last shot. The other finalists stand by. The real family name is used when names are entered (6.17.5 k, 8.9.4.6).
+2. The same commands are used for the one-shot series completion after an unexpected zero, on the same target or on a reserve target, after the Jury check (6.17.1.8 b, c).
+3. The completion step text explains the commands in English and Arabic.
+4. Offline cache version raised to pw25-final-v24.2.
+
+Note: the 2026 sheet gives no wording for a series completion, so the command follows the sheet's tie-break pattern ("The next Command is for Ms. … ONLY: …"), and the 15 seconds come from 6.17.5 k.
+
+Tested in Chrome at 1280 px and 390 px, in Arabic and English, through all 17 scenarios: no errors and no sideways scrolling.
+
+# 25PW Final – v24.1 "Pick the irregularity" (2 Dec 2026)
+
+Built on v24.
+
+1. The "⚠ Add an irregularity or penalty" panel is now open from the start, in its own box, so you see it without clicking.
+2. New order: first choose the **Irregularity** (all of them in one list, grouped as Series 1–10, Before the Final and Sighting series), then the **Athlete** who commits it, then **When** (series 1–10), and press **Add**. For irregularities that can only happen before the Final or in the sighting series, the time is filled in for you.
+3. Each list has a label (Irregularity / Athlete / When, in Arabic المخالفة / اللاعبة / متى).
+4. Offline cache version raised to pw25-final-v24.1.
+
+Tested in Chrome at 1280 px and 390 px, in Arabic and English: all 17 scenarios and every irregularity added through the panel, with no errors and no sideways scrolling. The app reloads offline.
+
+# 25PW Final – v24 "Penalties in the Final" (2 Dec 2026)
+
+Built on v23. Every irregularity in the 25m Pistol Women rules that changes the score can now happen during the simulated Final. The penalty is applied to the score, the CRO announces it, and it appears on the results card. All rules are the ones for this event (6.17.5, the general Finals rules 6.17.1, and 6.12, 8.7, 8.8, 8.9 of A-678 V3). The RFPM rules are not used.
+
+1. New scenario "Irregularities and penalties during the Final": late reporting, an extra shot, a late shot, verbal coaching after a warning, a NON-ALLOWABLE malfunction, a protest not upheld, false information to the Jury and a serious safety violation (DSQ). The 16 v23 scenarios are unchanged.
+2. New panel "⚠ Add an irregularity or penalty" (under the scenario list). Choose the athlete, the time (before the Final, the sighting series or series 1–10) and the irregularity, then add as many as you want to any scenario. You can remove each one with ✕. An irregularity is crossed out and not applied if the athlete was already out before that time.
+3. Irregularities and penalties, with rule numbers:
+   - Late reporting (within 10 minutes): −2 from the first hits, in series 1 (6.17.1.3, 6.17.1.4). Code LR.
+   - Dry firing outside the preparation period: −1 (6.17.1.14 e). Code DF.
+   - Shot before ATTENTION: the shot is not counted, and −1 from the repeated or completed series (6.17.1.14 j, 8.8.2.3). Code PRE.
+   - Shot after ATTENTION but before the green light: the shot is a miss, and −1 (6.17.1.14 j). Code EF.
+   - Late shot after the green light goes off: a miss. The rules for this Final give no extra deduction (8.7.6.4).
+   - Extra shot: the shot is nullified, and −2 (6.17.1.14 l, 8.8.2.1). Code XS.
+   - READY position: −2 with a Green Card and no warning; a second violation is a Red Card (DSQ) (6.17.5 j). Code RP.
+   - ALLOWABLE malfunction: the series is completed at once, with 15 seconds to be ready. Any further malfunction: no completion, and the displayed hits count (6.17.5 k, 8.9.4.6).
+   - NON-ALLOWABLE malfunction: unfired shots are misses, with no completion. It counts as her one claim, and there is no extra deduction in this Final (6.17.5 k, 8.9.4.4).
+   - Unexpected zero: a one-shot series completion, or a reserve target (6.17.1.8 b, c). Claim of shot value: not permitted, and the result stands (6.17.1.7). Both were already in v23.
+   - Verbal coaching after a warning (Yellow Card): −2, and the team official leaves the firing line (6.17.1.14 o, 6.12.5.5). Code CO.
+   - Protest not upheld: −2 from the series it relates to (6.17.1.13 d). Code PR.
+   - False information to the Jury: −2 from the last series fired before she was questioned (6.12.6.1 c). Code FI.
+   - Loading and firing before LOAD (6.17.1.14 h), a second READY violation, or a serious safety violation (6.12.6.3): DSQ. She is listed last, and the others move up.
+4. CRO commands: after STOP the CRO announces the penalty for that athlete only, without any score, for example "Firing point C – READY POSITION VIOLATION. TWO HITS PENALTY.", or "Ms. (Family Name) on C – …" when names are used. A disqualified athlete is announced as "DISQUALIFIED". After a malfunction or a complaint the CRO makes no announcement until it is resolved. Nothing is ever said between READY and STOP. The CRO trainer uses the same commands.
+5. Scores: a penalised series is shown in red on the Full results card with the deduction and its code under it. A "Penalties applied" list (athlete, series, deduction, reason, rule) is shown under the card. Scoreboard totals already include the deductions, and DSQ is shown as the rank. No series score goes below zero (6.17.1.5).
+6. Every new irregularity has its own step text in English and Arabic, with the rule numbers on the rule line. The Irregularities & penalties tab has 8 new decide-then-reveal rows that link to the new scenario. The "Deductions" card lists the new penalties.
+7. Offline cache version raised to pw25-final-v24, so installed copies update automatically.
+
+Notes:
+- The 2026 sheet for this event gives no CRO wording for penalties, and individual scores are not announced in this Final. The penalty announcement therefore names the athlete and the penalty only, with no running total (the RFPM v12 "TOTAL … HITS" part is left out).
+- Items in the RFPM v12 list that do not exist in this event: overtime/unfired shots within 4 seconds and two shots on the same target (RFPM has five targets per athlete), the coach in the Ammunition Area (6.17.4 p), the 20-second repeat and the −2 for a NON-ALLOWABLE malfunction (6.17.4 o), and the "net hits under the targets" (this field shows hit dots and no hit count).
+
+Tested in Chrome at 1280 px and 390 px, in Arabic and English, through all 17 scenarios from start to end, and with every irregularity type added through the new panel: no errors, no "undefined" or "NaN", and no sideways scrolling. The app reloads from the pw25-final-v24 cache with the network off.
+
 # 25PW Final – v23 changes (29 Nov 2026)
 
 1. "max. 10 s" is now written and spoken as "maximum 10 seconds" (Arabic: 10 ثوانٍ كحد أقصى). The voice also never says "max" or "10 s" anywhere.
