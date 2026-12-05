@@ -1,3 +1,24 @@
+# 25PW Final – v24.4 "Credits removed" (5 Dec 2026)
+
+Built on v24.3.
+
+1. Removed the lines "First design by: Ahmed MURAD" and "Finalized by: Tarek SHARARA" (Arabic: التصميم الأولي: أحمد مراد / الصيغة النهائية: طارق شرارة) from the top of the page and from the footer. The byline "Prepared by: International Judge Tarek Sharara" / "إعداد: الحكم الدولي طارق شرارة" and "© T.SHARARA" stay.
+2. Offline cache version raised to pw25-final-v24.4.
+
+Tested in Chrome at 1280 px and 390 px, in Arabic and English, through all 17 scenarios: no errors and no sideways scrolling.
+
+# 25PW Final – v24.3 "Malfunctions on the results" (2 Dec 2026)
+
+Built on v24.2.
+
+1. Full results card: a series with a malfunction or a completion now shows a code under the score, in amber. The codes are AM (ALLOWABLE malfunction, series completed), AM-NC (further malfunction, no completion, displayed hits count), NAM (NON-ALLOWABLE malfunction, no completion), UZ (unexpected zero, one-shot completion) and LS (late shot, miss). The score shown is the series score after the completion. Penalties stay in red with their deduction.
+2. The list under the card is now called "Penalties and malfunctions". It lists each malfunction and completion with the athlete, the series, the code, what happened (for example "ALLOWABLE malfunction: series completed (3 shots)") and the rule.
+3. Scoreboard: the athlete gets an amber code for that series (AM, NAM, UZ …), or a red one for a penalty. In the "Last series" dots, the shots fired in the completion have an amber ring. On phones the codes wrap under the athlete, so there is no sideways scrolling.
+4. The marks show from the moment the malfunction is decided, are updated with each completion shot, and stay on the results card for the rest of the Final.
+5. Offline cache version raised to pw25-final-v24.3.
+
+Tested in Chrome at 1280 px and 390 px, in Arabic and English, through all 17 scenarios and every irregularity added through the panel: no errors and no sideways scrolling. The app reloads offline.
+
 # 25PW Final – v24.2 "Series completion commands" (2 Dec 2026)
 
 Built on v24.1.

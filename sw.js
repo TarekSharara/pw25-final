@@ -1,6 +1,6 @@
 /* 25PW Final – offline service worker. Change VERSION after every update of index.html */
 const PREFIX = "pw25-final-";
-const VERSION = PREFIX + "v24.2";
+const VERSION = PREFIX + "v24.4";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./pw25-icon-180.png", "./pw25-icon-192.png", "./pw25-icon-512.png"];
 
 self.addEventListener("install", e => {
